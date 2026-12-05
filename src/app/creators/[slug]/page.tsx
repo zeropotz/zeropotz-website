@@ -7,7 +7,6 @@ import {
   BadgeCheck,
   Languages,
   MapPin,
-  ShieldQuestion,
 } from "lucide-react";
 import { getCreatorBySlug } from "@/lib/directory-api";
 import { buildAppClaimStartUrl, buildAppListingHelpUrl } from "@/lib/env";
@@ -22,6 +21,7 @@ import {
 } from "@/lib/seo";
 import { EntityAvatar } from "@/components/ui/entity-avatar";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
 import { OutageBanner } from "@/components/directory/outage-banner";
@@ -73,18 +73,15 @@ export default async function CreatorProfilePage({ params }: { params: Params })
   }
   if (result.status === "withdrawn") {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
-          <h1 className="text-2xl font-bold text-slate-900">This listing is no longer available</h1>
+      <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs">
+          <h1 className="text-xl font-bold text-slate-900">Listing unavailable</h1>
           <p className="mt-2 text-sm text-slate-600">
             This creator profile has been withdrawn from the public zeropotz directory.
           </p>
-          <div className="mt-6">
-            <Link
-              href="/creators"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-5 text-sm font-medium text-white hover:bg-indigo-700"
-            >
-              Browse creators
+          <div className="mt-5">
+            <Link href="/creators" className={buttonVariants({ variant: "default" })}>
+              Creators
             </Link>
           </div>
         </div>
@@ -93,7 +90,7 @@ export default async function CreatorProfilePage({ params }: { params: Params })
   }
   if (result.status === "unavailable") {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         <OutageBanner />
       </div>
     );
@@ -111,8 +108,11 @@ export default async function CreatorProfilePage({ params }: { params: Params })
     { name: creator.displayName, path: canonicalPath },
   ]);
 
+  const hasAbout = Boolean(creator.about || creator.summary);
+  const hasMetrics = creator.metrics.length > 0;
+
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -122,23 +122,29 @@ export default async function CreatorProfilePage({ params }: { params: Params })
         dangerouslySetInnerHTML={{ __html: JSON.stringify(creatorJsonLd) }}
       />
 
-      <nav aria-label="Breadcrumb" className="mb-5">
+      <nav aria-label="Breadcrumb" className="mb-3">
         <Link
           href="/creators"
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-700"
+          aria-label="Back to creators"
+          className={buttonVariants({ variant: "ghost", size: "sm", className: "-ml-2 text-slate-600" })}
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to creators
+          Creators
         </Link>
       </nav>
 
-      <section className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex items-start gap-4">
-            <EntityAvatar name={creator.displayName} image={creator.image} size="lg" />
-            <div>
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="flex min-w-0 items-start gap-3.5 sm:gap-4">
+            <EntityAvatar
+              name={creator.displayName}
+              image={creator.image}
+              size="md"
+              className="h-16 w-16 text-base"
+            />
+            <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
                   {creator.displayName}
                 </h1>
                 <VerificationBadge badge={creator.verificationBadge} size="md" />
@@ -156,82 +162,87 @@ export default async function CreatorProfilePage({ params }: { params: Params })
                 </p>
               ) : null}
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate-600">
-                {locationLabel ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                    {locationLabel}
-                  </span>
-                ) : null}
-                {creator.languages.length > 0 ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <Languages className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                    {creator.languages.map((l) => l.label).join(" and ")}
-                  </span>
-                ) : null}
-              </div>
+              {locationLabel || creator.languages.length > 0 ? (
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 sm:text-sm">
+                  {locationLabel ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      {locationLabel}
+                    </span>
+                  ) : null}
+                  {creator.languages.length > 0 ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Languages className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      {creator.languages.map((l) => l.label).join(" · ")}
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {creator.platforms.length > 0 ? (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {creator.platforms.map((platform) => (
+                    <Badge key={platform} variant="default">
+                      {formatPlatformLabel(platform)}
+                    </Badge>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <ShareButton canonicalPath={canonicalPath} title={creator.displayName} />
+          <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
             <Link
               href={`/start-a-campaign?creator=${encodeURIComponent(creator.slug)}&creatorName=${encodeURIComponent(creator.displayName)}&creatorId=${encodeURIComponent(creator.publicId)}`}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className={buttonVariants({ variant: "default" })}
             >
-              Discuss a Campaign with This Creator
+              Start campaign
             </Link>
             {creator.ownership.canRequestClaim ? (
-              <a
-                href={claimUrl}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-              >
-                Claim this creator profile
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <a href={claimUrl} className={buttonVariants({ variant: "outline" })}>
+                Claim profile
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             ) : null}
+            <ShareButton canonicalPath={canonicalPath} title={creator.displayName} />
           </div>
         </div>
-
-        {creator.platforms.length > 0 ? (
-          <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
-            {creator.platforms.map((platform) => (
-              <Badge key={platform} variant="default">
-                {formatPlatformLabel(platform)}
-              </Badge>
-            ))}
-          </div>
-        ) : null}
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
-          {creator.about || creator.summary ? (
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <h2 className="text-lg font-semibold text-slate-900">About {creator.displayName}</h2>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+      {hasAbout || hasMetrics ? (
+        <div
+          className={
+            hasAbout && hasMetrics
+              ? "mt-4 grid gap-4 md:grid-cols-2"
+              : "mt-4 space-y-4"
+          }
+        >
+          {hasAbout ? (
+            <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+              <h2 className="text-sm font-semibold text-slate-900">About</h2>
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
                 {creator.about || creator.summary}
               </p>
             </section>
           ) : null}
 
-          {creator.metrics.length > 0 ? (
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <h2 className="text-lg font-semibold text-slate-900">Approved platform figures</h2>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {hasMetrics ? (
+            <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+              <h2 className="text-sm font-semibold text-slate-900">Metrics</h2>
+              <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {creator.metrics.map((metric) => (
                   <div
                     key={`${metric.platform}-${metric.type}`}
-                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+                    className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3.5 py-3"
                   >
                     <div className="text-xs font-medium text-slate-500">
                       {metric.sourceLabel} · {metric.type}
                     </div>
-                    <div className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+                    <div className="mt-0.5 text-xl font-bold text-slate-900 tabular-nums">
                       {formatMetricCount(metric.value)}
                     </div>
-                    <div className="mt-1 text-xs text-slate-500">
-                      Observed {new Date(metric.observedAt).toLocaleDateString("en-IN")}
+                    <div className="mt-0.5 text-[11px] text-slate-500">
+                      As of {new Date(metric.observedAt).toLocaleDateString("en-IN")}
                     </div>
                   </div>
                 ))}
@@ -239,34 +250,13 @@ export default async function CreatorProfilePage({ params }: { params: Params })
             </section>
           ) : null}
         </div>
+      ) : null}
 
-        <aside className="space-y-6">
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <h2 className="text-base font-semibold text-slate-900">
-              Continue in the zeropotz app
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Sign in or create an account to start a campaign with zeropotz or request ownership of
-              this profile.
-            </p>
-            {creator.ownership.canRequestClaim ? (
-              <a
-                href={claimUrl}
-                className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
-              >
-                Claim this creator profile
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            ) : null}
-            <a
-              href={helpUrl}
-              className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"
-            >
-              <ShieldQuestion className="h-4 w-4" aria-hidden="true" />
-              Correct or remove listing
-            </a>
-          </section>
-        </aside>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
+        <span>Need a correction or removal? Submit a private request.</span>
+        <a href={helpUrl} className="font-medium text-indigo-700 hover:underline">
+          Listing help
+        </a>
       </div>
     </div>
   );

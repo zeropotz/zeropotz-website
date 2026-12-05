@@ -28,12 +28,12 @@ export function generateMetadata(): Metadata {
     applicationName: "zeropotz",
     icons: {
       icon: [
-        { url: "/favicon.png", type: "image/png" },
-        { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-        { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+        { url: "/favicon.png?v=20261205", type: "image/png" },
+        { url: "/icons/icon-192.png?v=20261205", sizes: "192x192", type: "image/png" },
+        { url: "/icons/icon-512.png?v=20261205", sizes: "512x512", type: "image/png" },
       ],
-      shortcut: "/favicon.png",
-      apple: "/icons/icon-192.png",
+      shortcut: "/favicon.png?v=20261205",
+      apple: "/icons/icon-192.png?v=20261205",
     },
     openGraph: {
       type: "website",

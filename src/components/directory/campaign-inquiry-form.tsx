@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ArrowUpRight, CheckCircle2, Send } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 
 interface CampaignInquiryFormProps {
   initialCreatorSlug?: string;
@@ -254,7 +255,7 @@ export function CampaignInquiryForm({
               href={fallbackUrl}
               className="mt-2 inline-flex items-center gap-1 font-medium text-indigo-700 hover:underline"
             >
-              Continue in the zeropotz app
+              Open app
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           ) : null}
@@ -268,10 +269,10 @@ export function CampaignInquiryForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 disabled:opacity-60"
+          className={buttonVariants({ variant: "default" })}
         >
           <Send className="h-4 w-4" aria-hidden="true" />
-          {submitting ? "Submitting..." : "Submit campaign inquiry"}
+          {submitting ? "Sending..." : "Send brief"}
         </button>
       </div>
     </form>

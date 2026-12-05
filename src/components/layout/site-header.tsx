@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 export function SiteHeader({ signInUrl }: { signInUrl: string }) {
@@ -32,17 +33,17 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
 
   return (
     <header className="zp-chrome-surface sticky top-0 z-40 border-b border-slate-200/80">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
-          className="flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-lg px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className="flex min-h-[44px] sm:min-h-[36px] shrink-0 items-center gap-2 rounded-lg px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >
           <img
-            src="/logo.png"
+            src="/logo.png?v=20261205"
             alt="zeropotz"
             width={116}
-            height={30}
-            className="h-7 w-auto object-contain"
+            height={28}
+            className="h-6 sm:h-7 w-auto object-contain"
           />
         </Link>
 
@@ -127,17 +128,17 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
         <div className="flex items-center gap-2">
           <a
             href={signInUrl}
-            className="hidden min-h-[44px] items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:inline-flex"
+            className={cn(buttonVariants({ variant: "outline", size: "default" }), "hidden sm:inline-flex")}
           >
             Sign in
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
           <Link
             href="/start-a-campaign"
-            className="inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-4 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className={buttonVariants({ variant: "default", size: "default" })}
           >
-            Start a Campaign
+            Start campaign
           </Link>
 
           <button

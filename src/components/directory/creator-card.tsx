@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MapPin, Languages, ArrowRight } from "lucide-react";
 import { EntityAvatar } from "@/components/ui/entity-avatar";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
 import { formatLocationLabel, formatPlatformLabel } from "@/lib/seo";
@@ -12,7 +13,7 @@ export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
   const locationLabel = formatLocationLabel(creator.creatorLocation);
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-shadow hover:shadow-md">
+    <article className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs transition-shadow hover:shadow-md">
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3.5">
@@ -38,7 +39,7 @@ export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
           <ShareButton
             canonicalPath={href}
             title={creator.displayName}
-            label="Share profile"
+            label="Share"
             compact
           />
         </div>
@@ -77,13 +78,13 @@ export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
         ) : null}
       </div>
 
-      <div className="mt-5 border-t border-slate-100 pt-3.5">
+      <div className="mt-4 border-t border-slate-100 pt-3">
         <Link
           href={href}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-slate-50 px-3.5 text-sm font-medium text-slate-900 transition-colors hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className={buttonVariants({ variant: "outline", className: "w-full bg-slate-50/70" })}
         >
           View profile
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
     </article>

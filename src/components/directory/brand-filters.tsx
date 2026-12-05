@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { buildBrandDirectoryHref } from "@/lib/seo";
 import type { BrandFacets, DirectoryListSort } from "@/lib/types";
 
@@ -116,7 +117,7 @@ export function BrandFilters({ q, industry, sort, facets }: BrandFiltersProps) {
         <div className="flex items-center gap-2 md:col-span-2">
           <button
             type="submit"
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-indigo-600 px-4 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className={buttonVariants({ variant: "default", className: "flex-1" })}
           >
             Search
           </button>
@@ -124,9 +125,9 @@ export function BrandFilters({ q, industry, sort, facets }: BrandFiltersProps) {
             <button
               type="button"
               onClick={clearAll}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className={buttonVariants({ variant: "outline" })}
             >
-              Reset
+              Clear
             </button>
           ) : null}
         </div>
