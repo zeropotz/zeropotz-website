@@ -8,6 +8,7 @@ interface CampaignInquiryFormProps {
   initialCreatorSlug?: string;
   initialCreatorPublicId?: string;
   initialCreatorName?: string;
+  initialTopic?: string;
   fallbackBrandSignUpUrl: string;
 }
 
@@ -15,12 +16,13 @@ export function CampaignInquiryForm({
   initialCreatorSlug = "",
   initialCreatorPublicId = "",
   initialCreatorName = "",
+  initialTopic = "",
   fallbackBrandSignUpUrl,
 }: CampaignInquiryFormProps) {
   const [name, setName] = React.useState("");
   const [company, setCompany] = React.useState("");
   const [workEmail, setWorkEmail] = React.useState("");
-  const [goal, setGoal] = React.useState("");
+  const [goal, setGoal] = React.useState(initialTopic ? `Focus: ${initialTopic}\n` : "");
   const [targetMarketOrLanguage, setTargetMarketOrLanguage] = React.useState("");
   const [timeline, setTimeline] = React.useState("");
   const [budgetBand, setBudgetBand] = React.useState("");
@@ -114,6 +116,11 @@ export function CampaignInquiryForm({
       {initialCreatorName ? (
         <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 text-sm text-indigo-900">
           Prefilled creator interest: <strong>{initialCreatorName}</strong>
+        </div>
+      ) : null}
+      {initialTopic ? (
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 text-sm text-indigo-900">
+          Selected starting point: <strong>{initialTopic}</strong>
         </div>
       ) : null}
 

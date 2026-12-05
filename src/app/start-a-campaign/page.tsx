@@ -31,13 +31,14 @@ export default async function StartACampaignPage({
   const creatorSlug = pickFirst(raw.creator);
   const creatorPublicId = pickFirst(raw.creatorId);
   const creatorName = pickFirst(raw.creatorName);
+  const topic = pickFirst(raw.topic);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Start a Campaign", path: "/start-a-campaign" },
   ]);
 
   return (
-    <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -60,6 +61,7 @@ export default async function StartACampaignPage({
         initialCreatorSlug={creatorSlug}
         initialCreatorPublicId={creatorPublicId}
         initialCreatorName={creatorName}
+        initialTopic={topic}
         fallbackBrandSignUpUrl={buildAppSignUpUrl("brand")}
       />
     </div>

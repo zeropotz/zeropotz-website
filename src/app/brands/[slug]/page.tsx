@@ -103,7 +103,7 @@ export default async function BrandProfilePage({ params }: { params: Params }) {
   const hasAbout = Boolean(brand.about || brand.summary);
 
   return (
-    <div className="mx-auto max-w-[1360px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+    <div className="mx-auto max-w-[1280px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

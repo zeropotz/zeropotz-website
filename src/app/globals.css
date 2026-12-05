@@ -91,12 +91,491 @@
 
 .zp-fluid-hero {
   position: relative;
+  background-color: #040612;
+  background-image:
+    radial-gradient(ellipse 85% 75% at 12% 100%, rgba(99, 102, 241, 0.48) 0%, rgba(99, 102, 241, 0.16) 46%, transparent 78%),
+    radial-gradient(ellipse 80% 72% at 88% 100%, rgba(79, 70, 229, 0.56) 0%, rgba(79, 70, 229, 0.2) 46%, transparent 78%),
+    linear-gradient(180deg, #040612 0%, #060b1f 44%, #101948 100%);
+  --zp-drift-scale: 0.4;
+}
+
+@media (min-width: 640px) {
+  .zp-fluid-hero {
+    --zp-drift-scale: 1;
+  }
+}
+
+.zp-hero-blob {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Soft diagonal light beam rising from bottom-left (matches reference sweep) */
+.zp-hero-blob-1 {
+  left: -14%;
+  bottom: -22%;
+  width: 72%;
+  height: 118%;
+  background: radial-gradient(
+    closest-side at 48% 52%,
+    rgba(165, 180, 252, 0.42) 0%,
+    rgba(99, 102, 241, 0.32) 34%,
+    rgba(79, 70, 229, 0.1) 68%,
+    transparent 100%
+  );
+  transform-origin: 45% 85%;
+  animation: zp-hero-drift-1 16s ease-in-out infinite alternate;
+}
+
+/* Deep royal indigo-violet swell on the right */
+.zp-hero-blob-2 {
+  right: -18%;
+  bottom: -30%;
+  width: 82%;
+  height: 112%;
+  background: radial-gradient(
+    closest-side at 52% 52%,
+    rgba(124, 58, 237, 0.52) 0%,
+    rgba(79, 70, 229, 0.34) 38%,
+    rgba(67, 56, 202, 0.1) 72%,
+    transparent 100%
+  );
+  animation: zp-hero-drift-2 22s ease-in-out infinite alternate;
+}
+
+/* Center-bottom sky/indigo mist bridging both sides */
+.zp-hero-blob-3 {
+  left: 12%;
+  bottom: -18%;
+  width: 76%;
+  height: 92%;
+  background: radial-gradient(
+    closest-side at 50% 54%,
+    rgba(56, 189, 248, 0.26) 0%,
+    rgba(99, 102, 241, 0.2) 42%,
+    rgba(79, 70, 229, 0.06) 72%,
+    transparent 100%
+  );
+  animation: zp-hero-drift-3 19s ease-in-out infinite alternate;
+}
+
+.zp-hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #040612 0%,
+    rgba(4, 6, 18, 0.88) 20%,
+    rgba(6, 11, 31, 0.36) 46%,
+    transparent 74%
+  );
+}
+
+@keyframes zp-hero-drift-1 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-14deg) scale(1);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(calc(6% * var(--zp-drift-scale)), calc(-5% * var(--zp-drift-scale)), 0) rotate(-8deg) scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes zp-hero-drift-2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(calc(-6% * var(--zp-drift-scale)), calc(-5% * var(--zp-drift-scale)), 0) scale(0.96);
+    opacity: 0.78;
+  }
+}
+
+@keyframes zp-hero-drift-3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(calc(4% * var(--zp-drift-scale)), calc(4% * var(--zp-drift-scale)), 0) scale(1.06);
+    opacity: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zp-hero-blob-1,
+  .zp-hero-blob-2,
+  .zp-hero-blob-3,
+  .zp-marquee-track-rtl,
+  .zp-final-cta-glow,
+  .zp-cta-orbit,
+  .zp-cta-orbit-item,
+  .zp-skel-float,
+  .zp-skel-pulse,
+  .zp-skel-playhead,
+  .zp-skel-timeline-dot,
+  .zp-skel-check-1,
+  .zp-skel-check-2,
+  .zp-skel-check-3,
+  .zp-skel-thumb-front,
+  .zp-skel-thumb-back,
+  .zp-skel-row-0,
+  .zp-skel-row-1,
+  .zp-skel-row-2,
+  .zp-skel-row-check-0,
+  .zp-skel-row-check-1,
+  .zp-skel-row-check-2 {
+    animation: none !important;
+  }
+}
+
+/* Scoped below-the-hero profile marquee (right-to-left loop) */
+@keyframes zp-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.zp-marquee-track-rtl {
+  animation: zp-marquee-rtl 44s linear infinite;
+  will-change: transform;
+}
+
+.zp-marquee-paused {
+  animation-play-state: paused !important;
+}
+
+/* Scoped Final CTA fluid background */
+.zp-final-cta-bg {
+  position: relative;
   background-color: #060919;
   background-image:
-    radial-gradient(ellipse 75% 65% at 15% 95%, rgba(99, 102, 241, 0.78) 0%, transparent 62%),
-    radial-gradient(ellipse 65% 60% at 85% 92%, rgba(79, 70, 229, 0.85) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 50% at 50% 78%, rgba(129, 140, 248, 0.45) 0%, transparent 65%),
-    radial-gradient(ellipse 45% 40% at 25% 58%, rgba(56, 189, 248, 0.25) 0%, transparent 60%),
-    linear-gradient(180deg, #050814 0%, #09102b 48%, #16225a 100%);
+    radial-gradient(ellipse 75% 75% at 15% 100%, rgba(99, 102, 241, 0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 75% at 85% 95%, rgba(124, 58, 237, 0.42) 0%, transparent 65%),
+    linear-gradient(180deg, #060919 0%, #0d153b 55%, #16215c 100%);
+}
+
+.zp-final-cta-glow {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side at 50% 55%,
+    rgba(99, 102, 241, 0.36) 0%,
+    rgba(124, 58, 237, 0.22) 45%,
+    transparent 100%
+  );
+  animation: zp-final-cta-drift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes zp-final-cta-drift {
+  0% {
+    transform: translate3d(-4%, 2%, 0) scale(0.98);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(4%, -3%, 0) scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes zp-cta-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zp-cta-orbit-counter {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.zp-cta-orbit {
+  animation: zp-cta-orbit-spin 38s linear infinite;
+  will-change: transform;
+}
+
+.zp-cta-orbit-item {
+  animation: zp-cta-orbit-counter 38s linear infinite;
+  will-change: transform;
+}
+
+/* Scoped Our Services skeleton card surface & animations */
+.zp-service-card {
+  position: relative;
+  background-color: #060919;
+  background-image:
+    radial-gradient(ellipse 85% 65% at 50% 0%, rgba(99, 102, 241, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 60% at 85% 90%, rgba(124, 58, 237, 0.22) 0%, transparent 65%),
+    linear-gradient(180deg, #0b1130 0%, #070b20 100%);
+}
+
+@keyframes zp-skel-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes zp-skel-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.55);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 22px rgba(129, 140, 248, 0.9);
+  }
+}
+
+@keyframes zp-skel-timeline-move {
+  0% {
+    left: 0%;
+  }
+  28%, 35% {
+    left: 50%;
+  }
+  62%, 88% {
+    left: 100%;
+  }
+  100% {
+    left: 0%;
+  }
+}
+
+@keyframes zp-skel-check-seq-1 {
+  0%, 8% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  16%, 88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes zp-skel-check-seq-2 {
+  0%, 30% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  38%, 88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes zp-skel-check-seq-3 {
+  0%, 60% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  68%, 88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes zp-skel-playhead {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(126px);
+  }
+}
+
+@keyframes zp-skel-thumb-a {
+  0%, 42%, 100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    z-index: 20;
+  }
+  50%, 92% {
+    transform: scale(0.9) translate(-10px, 8px);
+    opacity: 0.72;
+    z-index: 10;
+  }
+}
+
+@keyframes zp-skel-thumb-b {
+  0%, 42%, 100% {
+    transform: scale(0.92) translate(8px, 10px);
+    opacity: 0.72;
+    z-index: 10;
+  }
+  50%, 92% {
+    transform: scale(1.04) translate(-6px, -4px);
+    opacity: 1;
+    z-index: 20;
+  }
+}
+
+@keyframes zp-skel-row-0-highlight {
+  0%, 20% {
+    border-color: rgba(129, 140, 248, 0.65);
+    background-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 22px rgba(99, 102, 241, 0.28);
+  }
+  28%, 100% {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+  }
+}
+
+@keyframes zp-skel-row-1-highlight {
+  0%, 22% {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+  }
+  28%, 46% {
+    border-color: rgba(129, 140, 248, 0.65);
+    background-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 22px rgba(99, 102, 241, 0.28);
+  }
+  52%, 68% {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+  }
+  74%, 100% {
+    border-color: rgba(129, 140, 248, 0.65);
+    background-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 24px rgba(99, 102, 241, 0.32);
+  }
+}
+
+@keyframes zp-skel-row-2-highlight {
+  0%, 48% {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+  }
+  52%, 68% {
+    border-color: rgba(129, 140, 248, 0.65);
+    background-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 22px rgba(99, 102, 241, 0.28);
+  }
+  74%, 100% {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+  }
+}
+
+@keyframes zp-skel-row-check-0 {
+  0%, 20% { opacity: 1; transform: scale(1); }
+  28%, 100% { opacity: 0; transform: scale(0.7); }
+}
+
+@keyframes zp-skel-row-check-1 {
+  0%, 22% { opacity: 0; transform: scale(0.7); }
+  28%, 46% { opacity: 1; transform: scale(1); }
+  52%, 68% { opacity: 0; transform: scale(0.7); }
+  74%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes zp-skel-row-check-2 {
+  0%, 48% { opacity: 0; transform: scale(0.7); }
+  52%, 68% { opacity: 1; transform: scale(1); }
+  74%, 100% { opacity: 0; transform: scale(0.7); }
+}
+
+.zp-skel-float {
+  animation: zp-skel-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.zp-skel-pulse {
+  animation: zp-skel-pulse 2.8s ease-in-out infinite;
+}
+
+.zp-skel-timeline-dot {
+  animation: zp-skel-timeline-move 6s ease-in-out infinite;
+  will-change: left;
+}
+
+.zp-skel-check-1 {
+  animation: zp-skel-check-seq-1 6s ease-in-out infinite;
+}
+
+.zp-skel-check-2 {
+  animation: zp-skel-check-seq-2 6s ease-in-out infinite;
+}
+
+.zp-skel-check-3 {
+  animation: zp-skel-check-seq-3 6s ease-in-out infinite;
+}
+
+.zp-skel-playhead {
+  animation: zp-skel-playhead 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.zp-skel-thumb-front {
+  animation: zp-skel-thumb-a 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.zp-skel-thumb-back {
+  animation: zp-skel-thumb-b 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.zp-skel-row-0 {
+  animation: zp-skel-row-0-highlight 6s ease-in-out infinite;
+}
+
+.zp-skel-row-1 {
+  animation: zp-skel-row-1-highlight 6s ease-in-out infinite;
+}
+
+.zp-skel-row-2 {
+  animation: zp-skel-row-2-highlight 6s ease-in-out infinite;
+}
+
+.zp-skel-row-check-0 {
+  animation: zp-skel-row-check-0 6s ease-in-out infinite;
+}
+
+.zp-skel-row-check-1 {
+  animation: zp-skel-row-check-1 6s ease-in-out infinite;
+}
+
+.zp-skel-row-check-2 {
+  animation: zp-skel-row-check-2 6s ease-in-out infinite;
 }
 
