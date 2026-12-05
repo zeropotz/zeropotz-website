@@ -33,22 +33,22 @@ export default async function HomePage() {
   const previewBrands = brandsRes.status === "ok" ? brandsRes.data.data : [];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
 
-      <section className="rounded-3xl border border-slate-200/90 bg-white/90 p-6 shadow-sm sm:p-10 lg:p-12">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+      <section className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 shadow-xs sm:p-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Managed Campaigns &amp; Public Directory
           </span>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Influencer campaigns, managed by zeropotz.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Browse approved creators and brands by platform, category, or location. When you are
             ready, our team handles creator coordination, quotes, approvals, and reporting.
           </p>

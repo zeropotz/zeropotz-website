@@ -44,21 +44,21 @@ export function BrandFilters({ q, industry, sort, facets }: BrandFiltersProps) {
   }
 
   return (
-    <section aria-label="Filter brands" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+    <section aria-label="Filter brands" className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           applyFilters();
         }}
-        className="grid gap-3 md:grid-cols-12 md:items-end"
+        className="grid gap-2.5 md:grid-cols-12 md:items-end"
       >
         <div className="md:col-span-5">
-          <label htmlFor="brand-search-q" className="mb-1 block text-xs font-medium text-slate-600">
+          <label htmlFor="brand-search-q" className="mb-1 block text-[11px] font-medium text-slate-600">
             Search brands
           </label>
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
               aria-hidden="true"
             />
             <input
@@ -66,15 +66,15 @@ export function BrandFilters({ q, industry, sort, facets }: BrandFiltersProps) {
               type="search"
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Search brands by name..."
+              placeholder="Search brands..."
               maxLength={80}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white pr-3.5 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
+              className="min-h-[44px] sm:min-h-[36px] sm:h-9 w-full rounded-xl border border-slate-200 bg-white pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
             />
           </div>
         </div>
 
         <div className="md:col-span-3">
-          <label htmlFor="brand-filter-industry" className="mb-1 block text-xs font-medium text-slate-600">
+          <label htmlFor="brand-filter-industry" className="mb-1 block text-[11px] font-medium text-slate-600">
             Industry
           </label>
           <select
@@ -84,7 +84,7 @@ export function BrandFilters({ q, industry, sort, facets }: BrandFiltersProps) {
               setIndustryValue(e.target.value);
               applyFilters({ industry: e.target.value });
             }}
-            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
+            className="min-h-[44px] sm:min-h-[36px] sm:h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
           >
             <option value="">All industries</option>
             {(facets?.industries ?? []).map((ind) => (
@@ -96,7 +96,7 @@ export function BrandFilters({ q, industry, sort, facets }: BrandFiltersProps) {
         </div>
 
         <div className="md:col-span-2">
-          <label htmlFor="brand-filter-sort" className="mb-1 block text-xs font-medium text-slate-600">
+          <label htmlFor="brand-filter-sort" className="mb-1 block text-[11px] font-medium text-slate-600">
             Sort
           </label>
           <select
@@ -107,7 +107,7 @@ export function BrandFilters({ q, industry, sort, facets }: BrandFiltersProps) {
               setSortValue(nextSort);
               applyFilters({ sort: nextSort });
             }}
-            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
+            className="min-h-[44px] sm:min-h-[36px] sm:h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
           >
             <option value="az">Name (A–Z)</option>
             <option value="relevance">Relevance</option>
