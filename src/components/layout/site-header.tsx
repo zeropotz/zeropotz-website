@@ -33,7 +33,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
 
   return (
     <header className="zp-chrome-surface sticky top-0 z-40 border-b border-slate-200/80">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="flex min-h-[44px] sm:min-h-[36px] shrink-0 items-center gap-2 rounded-lg px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"

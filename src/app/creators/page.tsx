@@ -122,7 +122,7 @@ export default async function CreatorsDirectoryPage({
       : null;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -172,7 +172,7 @@ export default async function CreatorsDirectoryPage({
               Showing {listRes.data.data.length} creator
               {listRes.data.data.length === 1 ? "" : "s"} on page {params.page}
             </p>
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {listRes.data.data.map((creator) => (
                 <CreatorCard key={creator.publicId} creator={creator} />
               ))}
