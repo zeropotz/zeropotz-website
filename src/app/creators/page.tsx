@@ -1,0 +1,191 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { Users } from "lucide-react";
+import { getCreatorFacets, listCreators } from "@/lib/directory-api";
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonicalUrl,
+  buildCreatorDirectoryHref,
+  getDirectoryRobots,
+  hasCreatorFiltersOrSearch,
+} from "@/lib/seo";
+import type { DirectoryListSort } from "@/lib/types";
+import { CreatorCard } from "@/components/directory/creator-card";
+import { CreatorFilters } from "@/components/directory/creator-filters";
+import { DirectoryPaginationBar } from "@/components/directory/pagination";
+import { OutageBanner } from "@/components/directory/outage-banner";
+import { EmptyState } from "@/components/ui/empty-state";
+
+export const dynamic = "force-dynamic";
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+function pickFirst(value: string | string[] | undefined): string {
+  if (Array.isArray(value)) return value[0]?.trim() ?? "";
+  return value?.trim() ?? "";
+}
+
+function parseParams(raw: Record<string, string | string[] | undefined>) {
+  const q = pickFirst(raw.q).slice(0, 80);
+  const platform = pickFirst(raw.platform);
+  const category = pickFirst(raw.category);
+  const language = pickFirst(raw.language);
+  const location = pickFirst(raw.location);
+  const rawSort = pickFirst(raw.sort);
+  const sort: DirectoryListSort = rawSort === "relevance" ? "relevance" : "az";
+  const rawPage = pickFirst(raw.page);
+  const parsedPage = rawPage ? Number(rawPage) : 1;
+  const page = Number.isInteger(parsedPage) && parsedPage >= 1 && parsedPage <= 200 ? parsedPage : 1;
+
+  return { q, platform, category, language, location, sort, page, rawPage };
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const params = parseParams(await searchParams);
+  const hasFilters = hasCreatorFiltersOrSearch(params);
+  const robots = getDirectoryRobots({ hasFiltersOrSort: hasFilters });
+  const canonicalPath = buildCreatorDirectoryHref({
+    page: params.page > 1 ? params.page : undefined,
+  });
+
+  return {
+    title:
+      params.page > 1
+        ? `Browse Creators — Page ${params.page}`
+        : "Browse Creators by Platform and Category",
+    description:
+      "Explore approved creator profiles by platform, content category, content language, and creator location on zeropotz.",
+    alternates: hasFilters ? undefined : { canonical: buildCanonicalUrl(canonicalPath) },
+    robots,
+  };
+}
+
+export default async function CreatorsDirectoryPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  const raw = await searchParams;
+  const params = parseParams(raw);
+
+  if (params.rawPage === "1") {
+    redirect(
+      buildCreatorDirectoryHref({
+        q: params.q,
+        platform: params.platform,
+        category: params.category,
+        language: params.language,
+        location: params.location,
+        sort: params.sort,
+      })
+    );
+  }
+
+  const [listRes, facetsRes] = await Promise.all([
+    listCreators({
+      q: params.q || undefined,
+      platform: params.platform || undefined,
+      category: params.category || undefined,
+      language: params.language || undefined,
+      location: params.location || undefined,
+      sort: params.sort,
+      page: params.page,
+      limit: 24,
+    }),
+    getCreatorFacets(),
+  ]);
+
+  const facets = facetsRes.status === "ok" ? facetsRes.data.data : null;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Creators", path: "/creators" },
+  ]);
+
+  const prevHref =
+    params.page > 1
+      ? buildCreatorDirectoryHref({
+          ...params,
+          page: params.page - 1 > 1 ? params.page - 1 : undefined,
+        })
+      : null;
+
+  const nextHref =
+    listRes.status === "ok" && listRes.data.pagination.hasNext
+      ? buildCreatorDirectoryHref({
+          ...params,
+          page: params.page + 1,
+        })
+      : null;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Explore creators
+        </h1>
+        <p className="mt-1.5 text-sm text-slate-600 sm:text-base">
+          Explore creator profiles by platform, content category, language, and creator location.
+        </p>
+      </div>
+
+      <CreatorFilters
+        q={params.q}
+        platform={params.platform}
+        category={params.category}
+        language={params.language}
+        location={params.location}
+        sort={params.sort}
+        facets={facets}
+      />
+
+      <div className="mt-6">
+        {listRes.status === "unavailable" ? (
+          <OutageBanner />
+        ) : listRes.status !== "ok" ? (
+          <EmptyState
+            icon={Users}
+            title="No creators match these filters."
+            description="Try a different name or clear a filter."
+            actionLabel="Clear filters"
+            actionHref="/creators"
+          />
+        ) : listRes.data.data.length === 0 ? (
+          <EmptyState
+            icon={Users}
+            title="No creators match these filters."
+            description="Try a different name or clear a filter."
+            actionLabel="Clear filters"
+            actionHref="/creators"
+          />
+        ) : (
+          <>
+            <p className="mb-4 text-xs font-medium text-slate-500" aria-live="polite">
+              Showing {listRes.data.data.length} creator
+              {listRes.data.data.length === 1 ? "" : "s"} on page {params.page}
+            </p>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {listRes.data.data.map((creator) => (
+                <CreatorCard key={creator.publicId} creator={creator} />
+              ))}
+            </div>
+            <DirectoryPaginationBar
+              page={params.page}
+              hasNext={listRes.data.pagination.hasNext}
+              prevHref={prevHref}
+              nextHref={nextHref}
+            />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

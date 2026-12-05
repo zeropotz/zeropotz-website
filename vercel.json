@@ -1,0 +1,12 @@
+{
+  "framework": "nextjs",
+  "headers": [
+    {
+      "source": "/api/public-media/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    }
+  ]
+}
