@@ -96,13 +96,13 @@ export function CreatorFilters({
   }
 
   return (
-    <section aria-label="Filter creators" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+    <section aria-label="Filter creators" className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs">
       <form
         onSubmit={(e) => {
           e.preventDefault();
           applyFilters();
         }}
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-2.5"
       >
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative flex-1">
@@ -158,9 +158,9 @@ export function CreatorFilters({
           </div>
         </div>
 
-        <div className="hidden grid-cols-2 gap-2.5 md:grid lg:grid-cols-5">
+        <div className="hidden grid-cols-2 gap-2 md:grid lg:grid-cols-5">
           <div>
-            <label htmlFor="filter-platform" className="mb-1 block text-xs font-medium text-slate-600">
+            <label htmlFor="filter-platform" className="mb-1 block text-[11px] font-medium text-slate-600">
               Platform
             </label>
             <select
@@ -170,7 +170,7 @@ export function CreatorFilters({
                 setPlatformValue(e.target.value);
                 applyFilters({ platform: e.target.value });
               }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
+              className="min-h-[44px] sm:min-h-[36px] sm:h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs sm:text-sm text-slate-900"
             >
               <option value="">All platforms</option>
               {(facets?.platforms ?? ["instagram", "youtube", "facebook"]).map((p) => (
