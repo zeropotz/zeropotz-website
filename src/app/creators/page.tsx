@@ -122,7 +122,7 @@ export default async function CreatorsDirectoryPage({
       : null;
 
   return (
-    <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
+    <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

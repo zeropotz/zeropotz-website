@@ -13,7 +13,7 @@ export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
   const locationLabel = formatLocationLabel(creator.creatorLocation);
 
   return (
-    <article className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-2xs transition-all duration-150 hover:border-indigo-200 hover:shadow-md hover:shadow-slate-200/50">
+    <article className="relative flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-2xs transition-all duration-150 hover:border-indigo-200 hover:shadow-md hover:shadow-slate-200/50">
       <div className="space-y-2.5">
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -22,7 +22,7 @@ export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
               <h2 className="flex items-center gap-1 text-sm font-semibold text-slate-900">
                 <Link
                   href={href}
-                  className="truncate rounded-sm hover:text-indigo-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="truncate rounded-sm after:absolute after:inset-0 after:z-0 hover:text-indigo-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                   {creator.displayName}
                 </Link>
@@ -41,7 +41,7 @@ export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
             title={creator.displayName}
             label="Share"
             compact
-            className="sm:h-8 sm:w-8 sm:min-h-[32px] sm:min-w-[32px]"
+            className="relative z-10 sm:h-8 sm:w-8 sm:min-h-[32px] sm:min-w-[32px]"
           />
         </div>
 
