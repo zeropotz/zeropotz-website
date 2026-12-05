@@ -132,7 +132,7 @@ export default async function BrandsDirectoryPage({
         ) : listRes.status !== "ok" ? (
           <EmptyState
             icon={Building2}
-            title="No brands match these filters."
+            title="No brands found"
             description="Try a different name or clear a filter."
             actionLabel="Clear filters"
             actionHref="/brands"
@@ -140,7 +140,7 @@ export default async function BrandsDirectoryPage({
         ) : listRes.data.data.length === 0 ? (
           <EmptyState
             icon={Building2}
-            title="No brands match these filters."
+            title="No brands found"
             description="Try a different name or clear a filter."
             actionLabel="Clear filters"
             actionHref="/brands"

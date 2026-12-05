@@ -99,11 +99,23 @@ export function buildCanonicalUrl(path: string): string {
   return `${base}${normalizedPath}`;
 }
 
+const COUNTRY_NAMES: Record<string, string> = {
+  IN: "India",
+  US: "United States",
+  GB: "United Kingdom",
+  AE: "United Arab Emirates",
+  SG: "Singapore",
+  CA: "Canada",
+  AU: "Australia",
+};
+
 export function formatLocationLabel(loc: PublicCreatorLocation | null): string | null {
   if (!loc) return null;
   const parts = [loc.city, loc.region].filter(Boolean);
   if (parts.length > 0) return parts.join(", ");
-  return loc.countryCode || null;
+  if (!loc.countryCode) return null;
+  const code = loc.countryCode.trim().toUpperCase();
+  return COUNTRY_NAMES[code] ?? code;
 }
 
 export function formatPlatformLabel(platform: string): string {

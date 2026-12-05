@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Search, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { listBrands, listCreators } from "@/lib/directory-api";
 import { buildCanonicalUrl, buildOrganizationJsonLd, getStaticPageRobots } from "@/lib/seo";
+import { buttonVariants } from "@/components/ui/button";
 import { CreatorCard } from "@/components/directory/creator-card";
 import { BrandCard } from "@/components/directory/brand-card";
 
@@ -52,19 +53,19 @@ export default async function HomePage() {
             ready, our team handles creator coordination, quotes, approvals, and reporting.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
             <Link
               href="/start-a-campaign"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className={buttonVariants({ variant: "default", size: "lg" })}
             >
-              Start a Campaign
+              Start campaign
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/creators"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
             >
-              Explore Creators
+              Explore creators
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

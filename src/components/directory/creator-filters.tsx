@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { buildCreatorDirectoryHref, formatLocationLabel, formatPlatformLabel } from "@/lib/seo";
 import type { CreatorFacets, DirectoryListSort } from "@/lib/types";
 
@@ -117,9 +118,9 @@ export function CreatorFilters({
               type="search"
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Search creators by name or topic..."
+              placeholder="Search creators..."
               maxLength={80}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white pr-3.5 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
+              className="min-h-[44px] sm:min-h-[36px] sm:h-9 w-full rounded-xl border border-slate-200 bg-white pr-3.5 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
             />
           </div>
 
@@ -127,7 +128,7 @@ export function CreatorFilters({
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:flex-none md:hidden"
+              className={buttonVariants({ variant: "outline", className: "flex-1 sm:flex-none md:hidden" })}
             >
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               Filters
@@ -140,7 +141,7 @@ export function CreatorFilters({
 
             <button
               type="submit"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-4 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className={buttonVariants({ variant: "default" })}
             >
               Search
             </button>
@@ -149,9 +150,9 @@ export function CreatorFilters({
               <button
                 type="button"
                 onClick={clearAll}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className={buttonVariants({ variant: "outline" })}
               >
-                Reset
+                Clear
               </button>
             ) : null}
           </div>

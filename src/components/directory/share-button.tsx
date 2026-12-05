@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import { Check, Share2 } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 export function ShareButton({
   canonicalPath,
   title,
-  label = "Share profile",
+  label = "Share",
   compact = false,
   className,
 }: {
@@ -47,10 +48,9 @@ export function ShareButton({
     <button
       type="button"
       onClick={handleShare}
-      aria-label={compact ? `${label}: ${title}` : undefined}
+      aria-label={compact ? `${label} ${title}` : undefined}
       className={cn(
-        "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600",
-        compact && "min-w-[44px] px-2.5",
+        buttonVariants({ variant: "outline", size: compact ? "icon" : "default" }),
         className
       )}
     >
@@ -61,7 +61,7 @@ export function ShareButton({
       )}
       {!compact ? <span>{copied ? "Link copied" : label}</span> : null}
       <span className="sr-only" aria-live="polite">
-        {copied ? "Canonical link copied to clipboard" : ""}
+        {copied ? "Link copied" : ""}
       </span>
     </button>
   );

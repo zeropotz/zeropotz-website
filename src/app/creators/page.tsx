@@ -153,7 +153,7 @@ export default async function CreatorsDirectoryPage({
         ) : listRes.status !== "ok" ? (
           <EmptyState
             icon={Users}
-            title="No creators match these filters."
+            title="No creators found"
             description="Try a different name or clear a filter."
             actionLabel="Clear filters"
             actionHref="/creators"
@@ -161,7 +161,7 @@ export default async function CreatorsDirectoryPage({
         ) : listRes.data.data.length === 0 ? (
           <EmptyState
             icon={Users}
-            title="No creators match these filters."
+            title="No creators found"
             description="Try a different name or clear a filter."
             actionLabel="Clear filters"
             actionHref="/creators"
