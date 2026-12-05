@@ -259,8 +259,8 @@ export async function PolicyDocument({ filename }: { filename: string }) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
-      <article className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-8">
+    <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <article className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
         {blocks}
       </article>
     </div>
