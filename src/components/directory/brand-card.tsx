@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Building2, MapPin, ArrowRight } from "lucide-react";
 import { EntityAvatar } from "@/components/ui/entity-avatar";
 import { Badge } from "@/components/ui/badge";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
 import type { PublicBrandListItem } from "@/lib/types";
 
@@ -15,13 +16,14 @@ export function BrandCard({ brand }: { brand: PublicBrandListItem }) {
           <div className="flex min-w-0 items-center gap-3.5">
             <EntityAvatar name={brand.displayName} image={brand.image} size="md" />
             <div className="min-w-0">
-              <h2 className="truncate text-base font-semibold text-slate-900">
+              <h2 className="flex items-center gap-1.5 text-base font-semibold text-slate-900">
                 <Link
                   href={href}
-                  className="rounded-sm hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="truncate rounded-sm hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                   {brand.displayName}
                 </Link>
+                <VerificationBadge badge={brand.verificationBadge} size="sm" />
               </h2>
               {brand.industry ? (
                 <p className="mt-0.5 truncate text-xs font-medium text-indigo-700">

@@ -22,6 +22,12 @@ export interface PublicDirectoryOwnership {
   canRequestClaim: boolean;
 }
 
+export interface PublicDirectoryVerificationBadge {
+  level: 0 | 1 | 2 | 3;
+  label: string | null;
+  fill: string | null;
+}
+
 export interface PublicCreatorLocation {
   city: string | null;
   region: string | null;
@@ -38,6 +44,7 @@ export interface PublicCreatorListItem {
   languages: PublicDirectoryTaxonomyItem[];
   creatorLocation: PublicCreatorLocation | null;
   platforms: string[];
+  verificationBadge?: PublicDirectoryVerificationBadge | null;
   publicUpdatedAt: string;
 }
 
@@ -56,6 +63,7 @@ export interface PublicBrandListItem {
   industry: PublicDirectoryTaxonomyItem | null;
   operatingRegion: string | null;
   image: PublicDirectoryImage | null;
+  verificationBadge?: PublicDirectoryVerificationBadge | null;
   publicUpdatedAt: string;
 }
 

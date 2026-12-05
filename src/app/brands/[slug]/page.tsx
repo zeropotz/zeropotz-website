@@ -19,6 +19,7 @@ import {
 } from "@/lib/seo";
 import { EntityAvatar } from "@/components/ui/entity-avatar";
 import { Badge } from "@/components/ui/badge";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
 import { OutageBanner } from "@/components/directory/outage-banner";
 
@@ -132,6 +133,7 @@ export default async function BrandProfilePage({ params }: { params: Params }) {
                 <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                   {brand.displayName}
                 </h1>
+                <VerificationBadge badge={brand.verificationBadge} size="md" />
                 {brand.ownership.claimed ? (
                   <Badge variant="success">
                     <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />

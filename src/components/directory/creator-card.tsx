@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MapPin, Languages, ArrowRight } from "lucide-react";
 import { EntityAvatar } from "@/components/ui/entity-avatar";
 import { Badge } from "@/components/ui/badge";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
 import { formatLocationLabel, formatPlatformLabel } from "@/lib/seo";
 import type { PublicCreatorListItem } from "@/lib/types";
@@ -17,13 +18,14 @@ export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
           <div className="flex min-w-0 items-center gap-3.5">
             <EntityAvatar name={creator.displayName} image={creator.image} size="md" />
             <div className="min-w-0">
-              <h2 className="truncate text-base font-semibold text-slate-900">
+              <h2 className="flex items-center gap-1.5 text-base font-semibold text-slate-900">
                 <Link
                   href={href}
-                  className="rounded-sm hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="truncate rounded-sm hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                   {creator.displayName}
                 </Link>
+                <VerificationBadge badge={creator.verificationBadge} size="sm" />
               </h2>
               {creator.categories.length > 0 ? (
                 <p className="mt-0.5 truncate text-xs font-medium text-indigo-700">
