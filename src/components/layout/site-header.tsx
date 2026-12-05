@@ -49,17 +49,18 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
       className={cn(
         "z-40 w-full transition-all duration-200",
         isHome ? "fixed top-0 inset-x-0" : "sticky top-2.5",
-        isFloatingPill ? "px-3 pt-2.5 sm:px-6" : ""
+        isFloatingPill ? "pt-2.5" : ""
       )}
     >
-      <div
-        className={cn(
-          "mx-auto flex max-w-[1360px] items-center justify-between gap-3 transition-all duration-200",
-          isFloatingPill
-            ? "h-14 rounded-full border border-slate-200/90 bg-white/95 px-4 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:px-6"
-            : "h-16 bg-transparent px-4 sm:px-6 lg:px-8"
-        )}
-      >
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div
+          className={cn(
+            "flex items-center justify-between gap-3 transition-all duration-200",
+            isFloatingPill
+              ? "h-14 rounded-full border border-slate-200/90 bg-white/95 px-4 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:px-5"
+              : "h-16 bg-transparent"
+          )}
+        >
         <div className="flex items-center gap-8">
           <Link
             href="/"
@@ -225,6 +226,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               <Menu className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
+        </div>
         </div>
       </div>
 
