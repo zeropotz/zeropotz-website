@@ -7,7 +7,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-12 border-t border-slate-200/80 bg-white/80">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
             <img

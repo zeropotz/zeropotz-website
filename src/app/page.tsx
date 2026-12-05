@@ -25,15 +25,15 @@ export default async function HomePage() {
   const orgJsonLd = buildOrganizationJsonLd();
 
   const [creatorsRes, brandsRes] = await Promise.all([
-    listCreators({ page: 1, limit: 3 }),
-    listBrands({ page: 1, limit: 3 }),
+    listCreators({ page: 1, limit: 4 }),
+    listBrands({ page: 1, limit: 4 }),
   ]);
 
   const previewCreators = creatorsRes.status === "ok" ? creatorsRes.data.data : [];
   const previewBrands = brandsRes.status === "ok" ? brandsRes.data.data : [];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
@@ -116,7 +116,7 @@ export default async function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {previewCreators.map((creator) => (
               <CreatorCard key={creator.publicId} creator={creator} />
             ))}
@@ -138,7 +138,7 @@ export default async function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {previewBrands.map((brand) => (
               <BrandCard key={brand.publicId} brand={brand} />
             ))}
