@@ -42,23 +42,22 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
 
   const exploreActive = pathname.startsWith("/creators") || pathname.startsWith("/brands");
   const isTransparentHero = isHome && !scrolled;
+  const isFloatingPill = !isHome || scrolled;
 
   return (
     <header
       className={cn(
         "z-40 w-full transition-all duration-200",
-        isHome ? "fixed top-0 inset-x-0" : "sticky top-0",
-        scrolled ? "px-3 pt-2.5 sm:px-6" : ""
+        isHome ? "fixed top-0 inset-x-0" : "sticky top-2.5",
+        isFloatingPill ? "px-3 pt-2.5 sm:px-6" : ""
       )}
     >
       <div
         className={cn(
           "mx-auto flex max-w-[1360px] items-center justify-between gap-3 transition-all duration-200",
-          scrolled
-            ? "h-14 rounded-full border border-slate-200/90 bg-white/95 px-4 shadow-[0_8px_30px_rgba(15,23,42,0.10)] backdrop-blur-xl sm:px-6"
-            : isTransparentHero
-            ? "h-16 bg-transparent px-4 sm:px-6 lg:px-8"
-            : "zp-chrome-surface h-14 border-b border-slate-200/80 px-4 sm:px-6 lg:px-8"
+          isFloatingPill
+            ? "h-14 rounded-full border border-slate-200/90 bg-white/95 px-4 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:px-6"
+            : "h-16 bg-transparent px-4 sm:px-6 lg:px-8"
         )}
       >
         <div className="flex items-center gap-8">
