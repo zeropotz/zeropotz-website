@@ -112,7 +112,7 @@ export default async function CreatorProfilePage({ params }: { params: Params })
   const hasMetrics = creator.metrics.length > 0;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-7">
+    <div className="mx-auto max-w-[1360px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

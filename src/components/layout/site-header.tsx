@@ -12,11 +12,21 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [exploreOpen, setExploreOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
 
   React.useEffect(() => {
     setMenuOpen(false);
     setExploreOpen(false);
   }, [pathname]);
+
+  React.useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   React.useEffect(() => {
     if (!menuOpen && !exploreOpen) return;
@@ -31,17 +41,26 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
   }, [menuOpen, exploreOpen]);
 
   const exploreActive = pathname.startsWith("/creators") || pathname.startsWith("/brands");
+  const isTransparentHero = isHome && !scrolled;
+  const isFloatingPill = !isHome || scrolled;
 
   return (
     <header
       className={cn(
-        "z-40 w-full",
-        isHome
-          ? "absolute top-0 inset-x-0 bg-transparent"
-          : "zp-chrome-surface sticky top-0 border-b border-slate-200/80"
+        "z-40 w-full transition-all duration-200",
+        isHome ? "fixed top-0 inset-x-0" : "sticky top-2.5",
+        isFloatingPill ? "pt-2.5" : ""
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div
+          className={cn(
+            "flex items-center justify-between gap-3 transition-all duration-200",
+            isFloatingPill
+              ? "h-14 rounded-full border border-slate-200/90 bg-white/95 px-4 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:px-5"
+              : "h-16 bg-transparent"
+          )}
+        >
         <div className="flex items-center gap-8">
           <Link
             href="/"
@@ -53,8 +72,8 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               width={116}
               height={28}
               className={cn(
-                "h-6 sm:h-7 w-auto object-contain",
-                isHome && "brightness-0 invert"
+                "h-6 sm:h-7 w-auto object-contain transition-all",
+                isTransparentHero && "brightness-0 invert"
               )}
             />
           </Link>
@@ -64,7 +83,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               href="/for-brands"
               className={cn(
                 "inline-flex min-h-[36px] items-center rounded-full px-3 text-sm font-medium transition-colors",
-                isHome
+                isTransparentHero
                   ? "text-white/80 hover:bg-white/10 hover:text-white"
                   : pathname === "/for-brands"
                   ? "bg-indigo-50 text-indigo-700"
@@ -78,7 +97,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               href="/for-creators"
               className={cn(
                 "inline-flex min-h-[36px] items-center rounded-full px-3 text-sm font-medium transition-colors",
-                isHome
+                isTransparentHero
                   ? "text-white/80 hover:bg-white/10 hover:text-white"
                   : pathname === "/for-creators"
                   ? "bg-indigo-50 text-indigo-700"
@@ -96,7 +115,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
                 onClick={() => setExploreOpen((prev) => !prev)}
                 className={cn(
                   "inline-flex min-h-[36px] items-center gap-1 rounded-full px-3 text-sm font-medium transition-colors cursor-pointer",
-                  isHome
+                  isTransparentHero
                     ? "text-white/80 hover:bg-white/10 hover:text-white"
                     : exploreActive
                     ? "bg-indigo-50 text-indigo-700"
@@ -111,8 +130,8 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
                 <div
                   role="menu"
                   className={cn(
-                    "absolute top-full left-0 mt-1.5 w-48 rounded-2xl border p-1.5 shadow-xl",
-                    isHome
+                    "absolute top-full left-0 mt-2 w-48 rounded-2xl border p-1.5 shadow-xl",
+                    isTransparentHero
                       ? "border-white/15 bg-slate-950/90 text-white backdrop-blur-xl"
                       : "zp-glass-overlay border-slate-200 text-slate-800"
                   )}
@@ -122,7 +141,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
                     role="menuitem"
                     className={cn(
                       "flex min-h-[40px] items-center rounded-xl px-3 text-sm font-medium",
-                      isHome
+                      isTransparentHero
                         ? "text-white/90 hover:bg-white/10 hover:text-white"
                         : "text-slate-800 hover:bg-indigo-50 hover:text-indigo-700"
                     )}
@@ -134,7 +153,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
                     role="menuitem"
                     className={cn(
                       "flex min-h-[40px] items-center rounded-xl px-3 text-sm font-medium",
-                      isHome
+                      isTransparentHero
                         ? "text-white/90 hover:bg-white/10 hover:text-white"
                         : "text-slate-800 hover:bg-indigo-50 hover:text-indigo-700"
                     )}
@@ -149,7 +168,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               href="/how-it-works"
               className={cn(
                 "inline-flex min-h-[36px] items-center rounded-full px-3 text-sm font-medium transition-colors",
-                isHome
+                isTransparentHero
                   ? "text-white/80 hover:bg-white/10 hover:text-white"
                   : pathname === "/how-it-works"
                   ? "bg-indigo-50 text-indigo-700"
@@ -165,9 +184,12 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
           <a
             href={signInUrl}
             className={
-              isHome
+              isTransparentHero
                 ? "hidden sm:inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white/15"
-                : cn(buttonVariants({ variant: "outline", size: "default" }), "hidden sm:inline-flex")
+                : cn(
+                    buttonVariants({ variant: "outline", size: "default" }),
+                    "hidden sm:inline-flex rounded-full"
+                  )
             }
           >
             Sign in
@@ -177,9 +199,9 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
           <Link
             href="/start-a-campaign"
             className={
-              isHome
+              isTransparentHero
                 ? "inline-flex min-h-[44px] sm:min-h-[36px] items-center rounded-full bg-indigo-600 px-4 text-sm font-medium text-white shadow-md shadow-indigo-600/25 transition-colors hover:bg-indigo-500"
-                : buttonVariants({ variant: "default", size: "default" })
+                : cn(buttonVariants({ variant: "default", size: "default" }), "rounded-full")
             }
           >
             Start campaign
@@ -192,8 +214,8 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
             className={cn(
-              "inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors lg:hidden",
-              isHome
+              "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden",
+              isTransparentHero
                 ? "border-white/15 bg-white/10 text-white hover:bg-white/15"
                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
             )}
@@ -205,14 +227,15 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
             )}
           </button>
         </div>
+        </div>
       </div>
 
       {menuOpen ? (
         <div
           id="mobile-nav-drawer"
           className={cn(
-            "border-t px-4 py-3 lg:hidden",
-            isHome
+            "mx-auto mt-2 max-w-[1360px] rounded-2xl border px-4 py-3 shadow-xl lg:hidden",
+            isTransparentHero
               ? "border-white/15 bg-slate-950/95 text-white backdrop-blur-xl"
               : "zp-glass-overlay border-slate-200"
           )}
@@ -222,7 +245,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               href="/for-brands"
               className={cn(
                 "flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium",
-                isHome ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
+                isTransparentHero ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
               )}
             >
               For Brands
@@ -231,7 +254,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               href="/for-creators"
               className={cn(
                 "flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium",
-                isHome ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
+                isTransparentHero ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
               )}
             >
               For Creators
@@ -240,7 +263,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               href="/creators"
               className={cn(
                 "flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium",
-                isHome ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
+                isTransparentHero ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
               )}
             >
               Explore Creators
@@ -249,7 +272,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               href="/brands"
               className={cn(
                 "flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium",
-                isHome ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
+                isTransparentHero ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
               )}
             >
               Explore Brands
@@ -258,7 +281,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               href="/how-it-works"
               className={cn(
                 "flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium",
-                isHome ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
+                isTransparentHero ? "text-white/90 hover:bg-white/10" : "text-slate-800 hover:bg-slate-100"
               )}
             >
               How It Works
@@ -267,7 +290,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               href={signInUrl}
               className={cn(
                 "flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-sm font-medium",
-                isHome ? "text-indigo-300 hover:bg-white/10" : "text-indigo-700 hover:bg-indigo-50"
+                isTransparentHero ? "text-indigo-300 hover:bg-white/10" : "text-indigo-700 hover:bg-indigo-50"
               )}
             >
               Sign in
