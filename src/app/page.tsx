@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Search, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Users } from "lucide-react";
 import { listBrands, listCreators } from "@/lib/directory-api";
 import { buildCanonicalUrl, buildOrganizationJsonLd, getStaticPageRobots } from "@/lib/seo";
-import { buttonVariants } from "@/components/ui/button";
 import { CreatorCard } from "@/components/directory/creator-card";
 import { BrandCard } from "@/components/directory/brand-card";
+import { HeroPlannerSearch } from "@/components/directory/hero-planner-search";
 
 export const dynamic = "force-dynamic";
 
@@ -33,156 +33,112 @@ export default async function HomePage() {
   const previewBrands = brandsRes.status === "ok" ? brandsRes.data.data : [];
 
   return (
-    <div className="mx-auto max-w-[1360px] px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
 
-      <section className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 shadow-xs sm:p-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Managed Campaigns &amp; Public Directory
-          </span>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Influencer campaigns, managed by zeropotz.
+      {/* Full-bleed fluid gradient hero (skipping logo strip below) */}
+      <section className="zp-fluid-hero overflow-hidden rounded-b-[28px] px-4 pt-28 pb-20 sm:rounded-b-[36px] sm:px-6 sm:pt-36 sm:pb-28">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+            Influencer campaigns,
+            <br />
+            managed by zeropotz.
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Browse approved creators and brands by platform, category, or location. When you are
-            ready, our team handles creator coordination, quotes, approvals, and reporting.
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-indigo-100/85 sm:text-base">
+            Browse approved creators and brands by platform, category, or location. Share your
+            brief and our team handles selection, quotes, approvals, and reporting.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-            <Link
-              href="/start-a-campaign"
-              className={buttonVariants({ variant: "default", size: "lg" })}
-            >
-              Start campaign
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/creators"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
-              Explore creators
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <HeroPlannerSearch />
+        </div>
+      </section>
 
-          <form
-            action="/creators"
-            method="GET"
-            className="mx-auto mt-8 flex max-w-2xl flex-col gap-2.5 rounded-2xl border border-slate-200 bg-slate-50/80 p-2 sm:flex-row sm:items-center"
-          >
-            <div className="relative flex-1">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
-                aria-hidden="true"
-              />
-              <label htmlFor="home-search-q" className="sr-only">
-                Search creators
-              </label>
-              <input
-                id="home-search-q"
-                name="q"
-                type="search"
-                maxLength={80}
-                placeholder="Search creators by name, niche, or city..."
-                className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white pr-3.5 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
-              />
+      <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-8">
+        {previewCreators.length > 0 ? (
+          <section aria-labelledby="home-creators-heading">
+            <div className="flex items-center justify-between gap-4">
+              <h2 id="home-creators-heading" className="text-lg font-bold text-slate-900 sm:text-xl">
+                Featured creators
+              </h2>
+              <Link
+                href="/creators"
+                className="inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:underline"
+              >
+                Explore creators
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
-            <button
-              type="submit"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-            >
-              Search
-            </button>
-          </form>
-        </div>
-      </section>
+            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {previewCreators.map((creator) => (
+                <CreatorCard key={creator.publicId} creator={creator} />
+              ))}
+            </div>
+          </section>
+        ) : null}
 
-      {previewCreators.length > 0 ? (
-        <section className="mt-12" aria-labelledby="home-creators-heading">
-          <div className="flex items-center justify-between gap-4">
-            <h2 id="home-creators-heading" className="text-xl font-bold text-slate-900">
-              Featured creators
-            </h2>
-            <Link
-              href="/creators"
-              className="inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:underline"
-            >
-              View all creators
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+        {previewBrands.length > 0 ? (
+          <section className="mt-10" aria-labelledby="home-brands-heading">
+            <div className="flex items-center justify-between gap-4">
+              <h2 id="home-brands-heading" className="text-lg font-bold text-slate-900 sm:text-xl">
+                Featured brands
+              </h2>
+              <Link
+                href="/brands"
+                className="inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:underline"
+              >
+                Explore brands
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {previewBrands.map((brand) => (
+                <BrandCard key={brand.publicId} brand={brand} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <section className="mt-12 grid gap-4 md:grid-cols-3" aria-label="Managed workflow">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+              <Users className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <h2 className="mt-3 text-sm font-semibold text-slate-900">1. Share your brief</h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              Tell us your campaign goal, target market, and optional creator preferences without
+              needing an account first.
+            </p>
           </div>
-          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {previewCreators.map((creator) => (
-              <CreatorCard key={creator.publicId} creator={creator} />
-            ))}
+
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <h2 className="mt-3 text-sm font-semibold text-slate-900">2. Agency coordination</h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              Our team qualifies leads, onboards brands, coordinates creator selection, and handles
+              quotes, deliverables, and payments.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <h2 className="mt-3 text-sm font-semibold text-slate-900">3. Claim &amp; standards</h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              Public profiles follow strict{" "}
+              <Link href="/directory-standards" className="font-medium text-indigo-700 hover:underline">
+                directory standards
+              </Link>{" "}
+              with verified claims and fast removal support.
+            </p>
           </div>
         </section>
-      ) : null}
-
-      {previewBrands.length > 0 ? (
-        <section className="mt-12" aria-labelledby="home-brands-heading">
-          <div className="flex items-center justify-between gap-4">
-            <h2 id="home-brands-heading" className="text-xl font-bold text-slate-900">
-              Featured brands
-            </h2>
-            <Link
-              href="/brands"
-              className="inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:underline"
-            >
-              View all brands
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {previewBrands.map((brand) => (
-              <BrandCard key={brand.publicId} brand={brand} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <section className="mt-12 grid gap-6 md:grid-cols-3" aria-label="Managed workflow">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-            <Users className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <h2 className="mt-4 text-base font-semibold text-slate-900">1. Share your brief</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Tell us your campaign goal, target market, and optional creator preferences without
-            needing an account first.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-            <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <h2 className="mt-4 text-base font-semibold text-slate-900">2. Agency coordination</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Our team qualifies leads, onboards brands, coordinates creator selection, and handles
-            quotes, deliverables, and payments.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <h2 className="mt-4 text-base font-semibold text-slate-900">3. Claim &amp; standards</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Public profiles follow strict{" "}
-            <Link href="/directory-standards" className="font-medium text-indigo-700 hover:underline">
-              directory standards
-            </Link>{" "}
-            with verified claims and fast removal support.
-          </p>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }
