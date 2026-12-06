@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
+import { SocialIconLinks } from "@/components/directory/social-icon-links";
 import { OutageBanner } from "@/components/directory/outage-banner";
 
 export const dynamic = "force-dynamic";
@@ -103,7 +104,7 @@ export default async function BrandProfilePage({ params }: { params: Params }) {
   const hasAbout = Boolean(brand.about || brand.summary);
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+    <div className="mx-auto max-w-[1280px] px-[var(--zp-gutter-x)] py-5 sm:py-7">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -147,6 +148,11 @@ export default async function BrandProfilePage({ params }: { params: Params }) {
                 ) : null}
               </div>
 
+                {brand.primaryHandle ? (
+                  <p className="mt-0.5 text-xs font-medium text-slate-500 sm:text-sm">
+                    {brand.primaryHandle}
+                  </p>
+                ) : null}
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 sm:text-sm">
                 {brand.industry ? (
                   <span className="inline-flex items-center gap-1.5 font-medium text-indigo-700">
@@ -161,6 +167,12 @@ export default async function BrandProfilePage({ params }: { params: Params }) {
                   </span>
                 ) : null}
               </div>
+              <SocialIconLinks
+                links={brand.socialLinks}
+                website={brand.website}
+                entityName={brand.displayName}
+                className="mt-3"
+              />
             </div>
           </div>
 
