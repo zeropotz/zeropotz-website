@@ -1,16 +1,19 @@
+"use client";
+
 import { Check, Play } from "lucide-react";
 import type { PublicCreatorListItem } from "@/lib/types";
 import { EntityAvatar } from "@/components/ui/entity-avatar";
+import { useRotatingCreators } from "@/components/directory/use-rotating-creators";
 
 export function ServiceSkeletonCards({
   creators,
 }: {
   creators: PublicCreatorListItem[];
 }) {
-  const creatorPool = creators.filter((c) => Boolean(c.image?.assetId));
-  const shortlist = (creatorPool.length >= 3 ? creatorPool : creators).slice(0, 3);
-  const reelLead = shortlist[0] ?? null;
-  const reelSecond = shortlist[1] ?? null;
+  const reelCreators = useRotatingCreators(creators, 2, 0, 3800);
+  const shortlist = useRotatingCreators(creators, 3, 2, 4200);
+  const reelLead = reelCreators[0] ?? null;
+  const reelSecond = reelCreators[1] ?? null;
 
   return (
     <div className="mt-8 grid gap-5 md:grid-cols-3">

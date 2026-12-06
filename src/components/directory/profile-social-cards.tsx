@@ -45,16 +45,24 @@ export function ProfileSocialCards({
   links,
   website,
   entityName,
+  layout = "stack",
 }: {
   links?: PublicDirectorySocialLink[] | null;
   website?: string | null;
   entityName: string;
+  layout?: "row" | "stack";
 }) {
   const validLinks = (links ?? []).filter((l) => Boolean(l.profileUrl));
   if (validLinks.length === 0 && !website) return null;
 
   return (
-    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-stretch">
+    <div
+      className={
+        layout === "stack"
+          ? "grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-1"
+          : "grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-stretch"
+      }
+    >
       {validLinks.map((link) => {
         const key = link.platform.toLowerCase();
         const meta = META[key];
@@ -92,10 +100,10 @@ export function ProfileSocialCards({
               <ExternalLink className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
             </div>
 
-            <div className="flex items-baseline justify-between gap-3 text-xs tabular-nums">
-              <span className="max-w-[96px] truncate text-slate-500">{handleText}</span>
+            <div className="flex items-baseline justify-between gap-2 text-xs tabular-nums">
+              <span className="min-w-0 flex-1 truncate text-slate-500">{handleText}</span>
               {link.followersCount !== null && link.followersCount !== undefined ? (
-                <span className="font-bold text-slate-900">
+                <span className="shrink-0 whitespace-nowrap font-bold text-slate-900">
                   {formatMetricCount(String(link.followersCount))}{" "}
                   <span className="font-normal text-[11px] text-slate-500">{metricLabel}</span>
                 </span>

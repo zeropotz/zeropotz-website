@@ -37,6 +37,7 @@ export interface PublicDirectorySocialLink {
 }
 
 export interface PublicDirectoryPlatformStat {
+  accountKey?: string;
   platform: string;
   username?: string | null;
   profileUrl?: string | null;
@@ -51,6 +52,7 @@ export interface PublicDirectoryPlatformStat {
 }
 
 export interface PublicDirectoryFollowerPoint {
+  accountKey?: string;
   platform: string;
   followersCount: number;
   recordedAt: string;
@@ -71,6 +73,7 @@ export interface PublicDirectoryStartingRates {
 export interface PublicDirectoryPortfolioItem {
   id: string;
   brandName: string;
+  brandSlug?: string | null;
   campaignTitle?: string | null;
   contentUrl?: string | null;
   collaboratedAt?: string | null;

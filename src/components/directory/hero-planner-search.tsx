@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUp, Building2, CornerDownRight, Users } from "lucide-react";
+import { ArrowUp, Building2, CornerDownRight, Users, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 type SearchMode = "creators" | "brands";
@@ -78,8 +78,18 @@ export function HeroPlannerSearch() {
               ? "Search creators by name, niche, or city..."
               : "Search brands by name or industry..."
           }
-          className="h-10 min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
+          className="h-10 min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
+        {query ? (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        ) : null}
         <button
           type="submit"
           aria-label={mode === "creators" ? "Search creators" : "Search brands"}

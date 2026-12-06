@@ -6,7 +6,6 @@ import {
   Briefcase,
   ExternalLink,
   Facebook,
-  IndianRupee,
   Instagram,
   Layers,
   TrendingDown,
@@ -20,10 +19,9 @@ import type {
   PublicDirectoryFollowerPoint,
   PublicDirectoryPlatformStat,
   PublicDirectoryPortfolioItem,
-  PublicDirectoryStartingRates,
 } from "@/lib/types";
 
-type DetailTab = "overview" | "social" | "rates" | "portfolio";
+type DetailTab = "overview" | "social" | "portfolio";
 type PeriodKey = "30d" | "90d" | "all";
 
 const PLATFORM_META: Record<
@@ -34,15 +32,6 @@ const PLATFORM_META: Record<
   youtube: { label: "YouTube", color: "#FF0000", Icon: Youtube },
   facebook: { label: "Facebook", color: "#1877F2", Icon: Facebook },
 };
-
-function formatINR(value: number | null | undefined): string {
-  if (value === null || value === undefined || !Number.isFinite(value)) return "—";
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(value);
-}
 
 function FollowerGrowthChart({
   points,
@@ -213,7 +202,6 @@ export function CreatorInsightsTabs({
   originalBio,
   platformStats = [],
   followerHistory = [],
-  startingRates,
   portfolio = [],
   campaignSummary,
 }: {
@@ -221,7 +209,6 @@ export function CreatorInsightsTabs({
   originalBio?: string | null;
   platformStats?: PublicDirectoryPlatformStat[];
   followerHistory?: PublicDirectoryFollowerPoint[];
-  startingRates?: PublicDirectoryStartingRates | null;
   portfolio?: PublicDirectoryPortfolioItem[];
   campaignSummary?: PublicDirectoryCampaignSummary | null;
 }) {
@@ -263,21 +250,6 @@ export function CreatorInsightsTabs({
     return { first, last, diff, pct };
   }, [filteredPoints]);
 
-  const rateItems = React.useMemo(() => {
-    if (!startingRates) return [];
-    const entries: Array<{ label: string; value: number | null | undefined }> = [
-      { label: "Starting Budget", value: startingRates.startingBudget },
-      { label: "Instagram Reel", value: startingRates.reelPrice },
-      { label: "Instagram Story", value: startingRates.storyPrice },
-      { label: "Instagram Post", value: startingRates.postPrice },
-      { label: "YouTube Integration", value: startingRates.ytIntegrationPrice },
-      { label: "YouTube Dedicated", value: startingRates.ytDedicatedPrice },
-      { label: "Facebook Post", value: startingRates.fbPostPrice },
-      { label: "Facebook Reel", value: startingRates.fbReelPrice },
-    ];
-    return entries.filter((e) => e.value !== null && e.value !== undefined && e.value > 0);
-  }, [startingRates]);
-
   const platformMeta = PLATFORM_META[selectedPlatform.toLowerCase()] || {
     label: selectedPlatform,
     color: "#4F39F6",
@@ -295,7 +267,6 @@ export function CreatorInsightsTabs({
           [
             { id: "overview", label: "Overview", Icon: Layers },
             { id: "social", label: "Social Stats & Graphs", Icon: BarChart3 },
-            { id: "rates", label: "Starting Rates", Icon: IndianRupee },
             { id: "portfolio", label: "Campaigns & Portfolio", Icon: Briefcase },
           ] as const
         ).map(({ id, label, Icon }) => {
@@ -327,10 +298,10 @@ export function CreatorInsightsTabs({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  Audience & Commercial Snapshot
+                  Audience & Profile Snapshot
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Reach, engagement, starting rate, and campaign experience
+                  Verified reach, engagement, and campaign experience
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -343,15 +314,15 @@ export function CreatorInsightsTabs({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab("rates")}
+                  onClick={() => setActiveTab("portfolio")}
                   className="cursor-pointer rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 >
-                  View Rate Card
+                  View Portfolio
                 </button>
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3">
                 <p className="text-[11px] text-slate-500">Total Followers</p>
                 <p className="mt-1 text-base font-bold text-slate-900 tabular-nums">
@@ -365,14 +336,6 @@ export function CreatorInsightsTabs({
                   primaryStat?.engagementRate !== undefined
                     ? `${primaryStat.engagementRate.toFixed(2)}%`
                     : "—"}
-                </p>
-              </div>
-              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3">
-                <p className="text-[11px] text-slate-500">Starting Rate</p>
-                <p className="mt-1 text-base font-bold text-slate-900 tabular-nums">
-                  {startingRates?.startingBudget
-                    ? formatINR(startingRates.startingBudget)
-                    : "On request"}
                 </p>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3">
@@ -667,34 +630,6 @@ export function CreatorInsightsTabs({
             </section>
           )}
         </div>
-      )}
-
-      {activeTab === "rates" && (
-        <section className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">Starting Rates & Deliverables</h2>
-            <p className="text-xs text-slate-500">
-              Indicative starting rates. Final campaign quotes depend on deliverables and usage rights.
-            </p>
-          </div>
-          {rateItems.length === 0 ? (
-            <p className="text-xs text-slate-500">Rates available on campaign inquiry.</p>
-          ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {rateItems.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5"
-                >
-                  <p className="text-[11px] text-slate-500">{item.label}</p>
-                  <p className="mt-1 text-base font-bold text-slate-900 tabular-nums">
-                    {formatINR(item.value)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
       )}
 
       {activeTab === "portfolio" && (
