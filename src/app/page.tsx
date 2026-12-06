@@ -9,7 +9,6 @@ import {
   MapPin,
   Megaphone,
   Rocket,
-  ShieldCheck,
   Sparkles,
   Star,
   User,
@@ -456,19 +455,18 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 9. About Us & 11. For Creators (Reviews omitted while approved client quotes are pending) */}
-        <section aria-labelledby="about-heading" className="grid gap-6 lg:grid-cols-5">
-          <div className="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-2xs sm:rounded-[36px] sm:p-8 lg:col-span-3">
+        {/* 9. About Us & For Creators */}
+        <section aria-labelledby="about-heading" className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
             <h2 id="about-heading" className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:leading-[1.12]">
-              Built for disciplined brand and creator work.
+              The team behind your campaign.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              zeropotz started to replace scattered outreach, opaque pricing, and missed campaign
-              deadlines with a structured agency workflow backed by a transparent public directory.
-              Our team focuses on matching brands with the right voices and managing every step
-              from creative direction to verified reporting.
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              We built zeropotz to make brand and creator work easier to run. Our team brings
+              strategy, creative production, and influencer marketing together, from brief to
+              reporting.
             </p>
-            <div className="mt-5">
+            <div className="mt-6">
               <Link
                 href="/about"
                 className={buttonVariants({
@@ -482,18 +480,17 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-2xs sm:rounded-[36px] sm:p-8 lg:col-span-2">
+          <div className="flex flex-col justify-between rounded-[28px] border border-indigo-200/90 bg-white/40 p-6 sm:rounded-[36px] sm:p-8 lg:col-span-5">
             <div>
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:leading-[1.12]">For Creators</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Claim your directory listing, collaborate on vetted brand briefs, and coordinate
-                approvals and payouts inside the zeropotz app.
+              <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:leading-[1.12]">
+                For creators
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                Claim your directory listing, collaborate on brand briefs, and track approvals and
+                payouts in the zeropotz app.
               </p>
             </div>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
                 href={creatorSignUpUrl}
                 className={buttonVariants({
@@ -506,10 +503,7 @@ export default async function HomePage() {
               </a>
               <Link
                 href="/creators"
-                className={buttonVariants({
-                  variant: "outline",
-                  className: "rounded-full px-4",
-                })}
+                className="text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-700"
               >
                 Find your profile
               </Link>
