@@ -22,20 +22,28 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
   }, [pathname]);
 
   React.useEffect(() => {
+    let rafId = 0;
     const syncScroll = () => {
-      const y = window.scrollY;
-      setScrolled((prev) => {
-        const next = prev ? y > SCROLL_EXIT_PX : y >= SCROLL_ENTER_PX;
-        return next === prev ? prev : next;
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const y = window.scrollY;
+        setScrolled((prev) => {
+          const next = prev ? y > SCROLL_EXIT_PX : y >= SCROLL_ENTER_PX;
+          return next === prev ? prev : next;
+        });
       });
     };
 
     syncScroll();
     window.addEventListener("scroll", syncScroll, { passive: true });
     window.addEventListener("pageshow", syncScroll);
+    window.addEventListener("popstate", syncScroll);
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", syncScroll);
       window.removeEventListener("pageshow", syncScroll);
+      window.removeEventListener("popstate", syncScroll);
     };
   }, [pathname]);
 
@@ -214,10 +222,10 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
             <a
               href={signInUrl}
               className={cn(
-                "hidden sm:inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
+                "hidden sm:inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2",
                 isTransparentHero
                   ? "border-white/20 bg-white/10 text-white hover:bg-white/15 focus-visible:outline-indigo-300"
-                  : "border-slate-200/90 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-indigo-600"
+                  : "border-slate-200/90 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-indigo-600"
               )}
             >
               Sign in
@@ -226,7 +234,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
 
             <Link
               href="/start-a-campaign"
-              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center rounded-full bg-indigo-600 px-4 text-sm font-medium text-white shadow-sm shadow-indigo-600/20 transition-colors duration-200 hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-xs shadow-indigo-600/20 transition-colors duration-200 hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
             >
               Start campaign
             </Link>

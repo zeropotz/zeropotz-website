@@ -179,13 +179,13 @@ export default async function HomePage() {
       />
 
       {/* HERO */}
-      <section className="zp-fluid-hero relative overflow-hidden rounded-b-[28px] px-4 pt-28 pb-20 sm:rounded-b-[36px] sm:px-6 sm:pt-36 sm:pb-24">
+      <section className="zp-fluid-hero relative overflow-hidden rounded-b-[28px] px-4 pt-[var(--zp-hero-pt)] pb-[var(--zp-hero-pb)] sm:rounded-b-[36px] sm:px-6">
         <div aria-hidden="true" className="zp-hero-blob zp-hero-blob-1" />
         <div aria-hidden="true" className="zp-hero-blob zp-hero-blob-2" />
         <div aria-hidden="true" className="zp-hero-blob zp-hero-blob-3" />
         <div aria-hidden="true" className="zp-hero-vignette" />
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+          <h1 className="zp-hero-title text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
             Influencer marketing agency for brands
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-indigo-100/90 sm:text-base">
@@ -198,7 +198,7 @@ export default async function HomePage() {
       </section>
 
       {/* BELOW THE HERO */}
-      <div className="mx-auto max-w-[1280px] space-y-16 px-4 pt-10 pb-14 sm:space-y-20 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
+      <div className="mx-auto max-w-[1280px] space-y-[var(--zp-section-gap)] px-4 pt-10 pb-14 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
         {/* 1. Trust & Agency Metrics Strip */}
         <section
           aria-label="Agency highlights"
