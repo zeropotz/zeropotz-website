@@ -16,7 +16,9 @@ import {
   buildBrandJsonLd,
   buildBreadcrumbJsonLd,
   buildCanonicalUrl,
+  buildFaqPageJsonLd,
   getProfileRobots,
+  safeJsonLdStringify,
 } from "@/lib/seo";
 import { EntityAvatar } from "@/components/ui/entity-avatar";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +26,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
 import { ProfileSocialCards } from "@/components/directory/profile-social-cards";
+import { ProfileFaqsSection } from "@/components/directory/profile-faqs-section";
 import { OutageBanner } from "@/components/directory/outage-banner";
 
 export const dynamic = "force-dynamic";
@@ -97,6 +100,8 @@ export default async function BrandProfilePage({ params }: { params: Params }) {
   const helpUrl = buildAppListingHelpUrl(brand.publicId);
   const canonicalPath = `/brands/${brand.slug}`;
   const brandJsonLd = buildBrandJsonLd(brand);
+  const faqs = brand.faqs ?? [];
+  const faqJsonLd = buildFaqPageJsonLd(canonicalPath, faqs);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Brands", path: "/brands" },
@@ -113,8 +118,14 @@ export default async function BrandProfilePage({ params }: { params: Params }) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(brandJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(brandJsonLd) }}
       />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(faqJsonLd) }}
+        />
+      ) : null}
 
       <nav aria-label="Breadcrumb" className="mb-4">
         <Link
@@ -266,6 +277,8 @@ export default async function BrandProfilePage({ params }: { params: Params }) {
             </p>
           </section>
         ) : null}
+
+        <ProfileFaqsSection items={faqs} className="md:col-start-1" />
       </div>
     </div>
   );

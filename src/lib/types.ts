@@ -86,6 +86,18 @@ export interface PublicDirectoryCampaignSummary {
   recentBrands: string[];
 }
 
+export interface PublicDirectoryFaqLink {
+  label: string;
+  href: string;
+}
+
+export interface PublicDirectoryFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  links?: PublicDirectoryFaqLink[];
+}
+
 export interface PublicCreatorLocation {
   city: string | null;
   region: string | null;
@@ -121,6 +133,7 @@ export interface PublicCreatorDetail extends PublicCreatorListItem {
   startingRates?: PublicDirectoryStartingRates | null;
   portfolio?: PublicDirectoryPortfolioItem[];
   campaignSummary?: PublicDirectoryCampaignSummary | null;
+  faqs?: PublicDirectoryFaqItem[];
   ownership: PublicDirectoryOwnership;
   indexEligible: boolean;
 }
@@ -142,6 +155,7 @@ export interface PublicBrandListItem {
 
 export interface PublicBrandDetail extends PublicBrandListItem {
   about: string | null;
+  faqs?: PublicDirectoryFaqItem[];
   ownership: PublicDirectoryOwnership;
   indexEligible: boolean;
 }
