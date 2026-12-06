@@ -86,7 +86,7 @@ export function ProfileMarqueeRow({
             style={{ animationDuration: `${durationSeconds}s` }}
           >
             <div className="flex shrink-0 gap-3.5 pr-3.5">{children}</div>
-            <div className="flex shrink-0 gap-3.5 pr-3.5" aria-hidden="true">
+            <div className="flex shrink-0 gap-3.5 pr-3.5" aria-hidden="true" inert>
               {children}
             </div>
           </div>

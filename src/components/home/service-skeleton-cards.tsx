@@ -73,10 +73,10 @@ export function ServiceSkeletonCards({
           </div>
         </div>
 
-        <div className="mt-4">
+        <div className="mt-4 min-h-[84px]">
           <h3 className="text-lg font-semibold text-white">Campaign Strategy</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-indigo-100/80">
-            The timeline dot moves through the milestones as checkmarks appear in sequence.
+            Define your audience, positioning, channels, and campaign milestones.
           </p>
         </div>
       </article>
@@ -131,10 +131,10 @@ export function ServiceSkeletonCards({
           </div>
         </div>
 
-        <div className="mt-4">
+        <div className="mt-4 min-h-[84px]">
           <h3 className="text-lg font-semibold text-white">Creative & Content</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-indigo-100/80">
-            The editing playhead glides across the timeline as the two thumbnails switch emphasis.
+            Develop creative direction, scripts, and visuals for your campaign.
           </p>
         </div>
       </article>
@@ -195,10 +195,10 @@ export function ServiceSkeletonCards({
           </div>
         </div>
 
-        <div className="mt-4">
+        <div className="mt-4 min-h-[84px]">
           <h3 className="text-lg font-semibold text-white">Influencer Marketing</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-indigo-100/80">
-            The shortlist highlight moves between creator profiles and settles on one.
+            Shortlist creators by niche and language. We manage outreach, quotes, deliverables, and payouts.
           </p>
         </div>
       </article>

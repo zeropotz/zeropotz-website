@@ -10,13 +10,17 @@ import {
   Megaphone,
   Rocket,
   Sparkles,
-  Star,
   User,
   Users,
 } from "lucide-react";
 import { listBrands, listCreators } from "@/lib/directory-api";
 import { buildAppSignUpUrl } from "@/lib/env";
-import { buildCanonicalUrl, buildOrganizationJsonLd, getStaticPageRobots } from "@/lib/seo";
+import {
+  buildCanonicalUrl,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+  getStaticPageRobots,
+} from "@/lib/seo";
 import { buttonVariants } from "@/components/ui/button";
 import { EntityAvatar } from "@/components/ui/entity-avatar";
 import { CreatorCard } from "@/components/directory/creator-card";
@@ -31,29 +35,51 @@ import { WorkingOnBentoGrid } from "@/components/home/working-on-bento-grid";
 export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
+  const title = "Influencer Marketing Agency for Brands | zeropotz";
+  const description =
+    "zeropotz plans your campaign, produces the creative, and manages creator outreach, approvals, payments, and reporting.";
+  const url = buildCanonicalUrl("/");
+
   return {
-    title: "Influencer campaigns, managed by zeropotz",
-    description:
-      "Influencer campaigns, managed by zeropotz. Marketing agency combining campaign strategy, creative production, and influencer marketing.",
+    title: { absolute: title },
+    description,
     alternates: {
-      canonical: buildCanonicalUrl("/"),
+      canonical: url,
     },
     robots: getStaticPageRobots(true),
+    openGraph: {
+      title,
+      description,
+      url,
+      type: "website",
+      siteName: "zeropotz",
+      images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "zeropotz" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/icons/icon-512.png"],
+    },
   };
 }
 
 const TRUST_METRICS = [
   {
-    value: "170+",
-    description: "Approved creators across niches, languages, and platforms.",
+    value: "Curated",
+    description: "Approved creator & brand profiles in our public directory.",
+  },
+  {
+    value: "3-in-1",
+    description: "Campaign strategy, creative direction, and influencer execution.",
   },
   {
     value: "100%",
     description: "Managed workflows built for brand results, not guesswork.",
   },
   {
-    value: "3-in-1",
-    description: "Campaign strategy, creative direction, and influencer execution.",
+    value: "Single team",
+    description: "One point of contact from brief and quotes to payouts.",
   },
 ];
 
@@ -119,6 +145,7 @@ const FAQS = [
 
 export default async function HomePage() {
   const orgJsonLd = buildOrganizationJsonLd();
+  const websiteJsonLd = buildWebSiteJsonLd();
   const creatorSignUpUrl = buildAppSignUpUrl("creator");
 
   const [creatorsRes, brandsRes] = await Promise.all([
@@ -139,22 +166,24 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
 
-      {/* EXISTING HERO (READ-ONLY) */}
-      <section className="zp-fluid-hero relative overflow-hidden rounded-b-[28px] px-4 pt-28 pb-20 sm:rounded-b-[36px] sm:px-6 sm:pt-36 sm:pb-28">
+      {/* HERO */}
+      <section className="zp-fluid-hero relative overflow-hidden rounded-b-[28px] px-4 pt-28 pb-20 sm:rounded-b-[36px] sm:px-6 sm:pt-36 sm:pb-24">
         <div aria-hidden="true" className="zp-hero-blob zp-hero-blob-1" />
         <div aria-hidden="true" className="zp-hero-blob zp-hero-blob-2" />
         <div aria-hidden="true" className="zp-hero-blob zp-hero-blob-3" />
         <div aria-hidden="true" className="zp-hero-vignette" />
         <div className="relative z-10 mx-auto max-w-3xl text-center">
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-            Influencer campaigns,
-            <br />
-            managed by zeropotz.
+            Influencer marketing agency for brands
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-indigo-100/85 sm:text-base">
-            Browse approved creators and brands by platform, category, or location. Share your
-            brief and our team handles selection, quotes, approvals, and reporting.
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-indigo-100/90 sm:text-base">
+            zeropotz plans your campaign, produces the creative, and manages creator outreach,
+            approvals, payments, and reporting.
           </p>
 
           <HeroPlannerSearch />
@@ -166,52 +195,15 @@ export default async function HomePage() {
         {/* 1. Trust & Agency Metrics Strip */}
         <section
           aria-label="Agency highlights"
-          className="rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-2xs sm:rounded-[36px] sm:p-8"
+          className="rounded-[28px] border border-slate-200/80 bg-white p-5 shadow-2xs sm:rounded-[36px] sm:p-7"
         >
-          <div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-            <div className="border-l-2 border-slate-200/80 pl-5">
-              <svg
-                className="h-9 w-9"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path
-                  fill="#4285F4"
-                  d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
-                />
-              </svg>
-              <div className="mt-2.5 flex items-center gap-1" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }).map((_, idx) => (
-                  <Star
-                    key={idx}
-                    className="h-4 w-4 fill-amber-400 text-amber-400"
-                    aria-hidden="true"
-                  />
-                ))}
-              </div>
-              <p className="mt-1.5 text-sm text-slate-600">
-                <span className="font-bold text-slate-950">4.9</span> (Client rating)
-              </p>
-            </div>
-
+          <div className="grid grid-cols-2 items-stretch gap-5 sm:gap-6 lg:grid-cols-4 lg:gap-8">
             {TRUST_METRICS.map((metric) => (
-              <div key={metric.value} className="border-l-2 border-slate-200/80 pl-5">
-                <p className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+              <div key={metric.value} className="border-l-2 border-slate-200/80 pl-4 sm:pl-5">
+                <p className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl lg:text-3xl">
                   {metric.value}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
                   {metric.description}
                 </p>
               </div>
@@ -271,68 +263,97 @@ export default async function HomePage() {
         </section>
 
         {/* 5. Explore the Network */}
-        {(previewCreators.length > 0 || previewBrands.length > 0) ? (
-          <section aria-labelledby="network-heading" className="space-y-8">
-            <div className="max-w-2xl">
-              <h2 id="network-heading" className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:leading-[1.12]">
-                The creator and brand directory behind the agency.
-              </h2>
+        <section aria-labelledby="network-heading" className="space-y-8">
+          <div className="max-w-2xl">
+            <h2 id="network-heading" className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:leading-[1.12]">
+              The creator and brand directory behind the agency.
+            </h2>
+          </div>
+
+          {previewCreators.length > 0 ? (
+            <ProfileMarqueeRow
+              title="Featured Creators"
+              itemCount={previewCreators.length}
+              rowLabel="Featured creators directory row"
+              actionSlot={
+                <Link
+                  href="/creators"
+                  className={buttonVariants({
+                    variant: "outline",
+                    className: "rounded-full px-4",
+                  })}
+                >
+                  Explore all creators
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              }
+            >
+              {previewCreators.map((creator) => (
+                <div key={creator.publicId} className="w-[272px] shrink-0 sm:w-[296px]">
+                  <CreatorCard creator={creator} headingAs="h4" />
+                </div>
+              ))}
+            </ProfileMarqueeRow>
+          ) : null}
+
+          {previewBrands.length > 0 ? (
+            <ProfileMarqueeRow
+              title="Brands in the directory"
+              itemCount={previewBrands.length}
+              rowLabel="Brands in the directory row"
+              durationSeconds={54}
+              actionSlot={
+                <Link
+                  href="/brands"
+                  className={buttonVariants({
+                    variant: "outline",
+                    className: "rounded-full px-4",
+                  })}
+                >
+                  Explore all brands
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              }
+            >
+              {previewBrands.map((brand) => (
+                <div key={brand.publicId} className="w-[272px] shrink-0 sm:w-[296px]">
+                  <BrandCard brand={brand} headingAs="h4" />
+                </div>
+              ))}
+            </ProfileMarqueeRow>
+          ) : null}
+
+          {previewCreators.length === 0 && previewBrands.length === 0 ? (
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-2xs sm:rounded-[36px] sm:p-8">
+              <p className="max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Browse approved creator and brand listings in the public directory, or share your
+                brief directly with our team.
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/creators"
+                  className={buttonVariants({
+                    variant: "outline",
+                    className: "rounded-full px-4",
+                  })}
+                >
+                  Explore all creators
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/brands"
+                  className={buttonVariants({
+                    variant: "outline",
+                    className: "rounded-full px-4",
+                  })}
+                >
+                  Explore all brands
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-
-            {previewCreators.length > 0 ? (
-              <ProfileMarqueeRow
-                title="Featured Creators"
-                itemCount={previewCreators.length}
-                rowLabel="Featured creators directory row"
-                actionSlot={
-                  <Link
-                    href="/creators"
-                    className={buttonVariants({
-                      variant: "outline",
-                      className: "rounded-full px-4",
-                    })}
-                  >
-                    Explore all creators
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                }
-              >
-                {previewCreators.map((creator) => (
-                  <div key={creator.publicId} className="w-[272px] shrink-0 sm:w-[296px]">
-                    <CreatorCard creator={creator} />
-                  </div>
-                ))}
-              </ProfileMarqueeRow>
-            ) : null}
-
-            {previewBrands.length > 0 ? (
-              <ProfileMarqueeRow
-                title="Brands in the directory"
-                itemCount={previewBrands.length}
-                rowLabel="Brands in the directory row"
-                durationSeconds={54}
-                actionSlot={
-                  <Link
-                    href="/brands"
-                    className={buttonVariants({
-                      variant: "outline",
-                      className: "rounded-full px-4",
-                    })}
-                  >
-                    Explore all brands
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                }
-              >
-                {previewBrands.map((brand) => (
-                  <div key={brand.publicId} className="w-[272px] shrink-0 sm:w-[296px]">
-                    <BrandCard brand={brand} />
-                  </div>
-                ))}
-              </ProfileMarqueeRow>
-            ) : null}
-          </section>
-        ) : null}
+          ) : null}
+        </section>
 
         {/* 6. Our Process */}
         <section aria-labelledby="process-heading">
@@ -498,7 +519,7 @@ export default async function HomePage() {
                   className: "rounded-full px-4 shadow-sm shadow-indigo-600/20",
                 })}
               >
-                Join as a creator
+                Apply for access
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <Link
@@ -512,9 +533,9 @@ export default async function HomePage() {
         </section>
 
         {/* 12. FAQ */}
-        <section aria-labelledby="faq-heading" className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-24 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <h2 id="faq-heading" className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:leading-[1.12]">
+            <h2 id="faq-heading" className="scroll-mt-24 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:leading-[1.12]">
               Frequently asked questions
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -572,10 +593,10 @@ export default async function HomePage() {
             <div className="lg:col-span-5">
               <div
                 aria-hidden="true"
-                className="zp-workspace-canvas relative mx-auto aspect-square w-full max-w-[400px] overflow-hidden rounded-full border border-slate-200/90 shadow-xl"
+                className="relative mx-auto aspect-square w-full max-w-[300px] overflow-hidden rounded-full border border-indigo-200/30 bg-indigo-200/12 shadow-xl backdrop-blur-md sm:max-w-[320px]"
               >
                 {/* Orbit ring */}
-                <div className="pointer-events-none absolute inset-14 rounded-full border border-dashed border-indigo-200/90 sm:inset-16" />
+                <div className="pointer-events-none absolute inset-11 rounded-full border border-dashed border-indigo-200/35 sm:inset-12" />
 
                 {/* Centerpiece: top 3 creator avatars (or zeropotz mark fallback) */}
                 <div className="relative z-10 flex h-full w-full items-center justify-center">
@@ -585,36 +606,36 @@ export default async function HomePage() {
                         name=""
                         image={topThreeCreators[1]!.image}
                         size="md"
-                        className="h-14 w-14 -mr-3.5 border-[3px] border-white shadow-md ring-1 ring-slate-900/10"
+                        className="h-12 w-12 -mr-3 border-2 border-white/90 shadow-md ring-1 ring-slate-900/10"
                       />
                       <EntityAvatar
                         name=""
                         image={topThreeCreators[0]!.image}
                         size="lg"
-                        className="relative z-10 h-20 w-20 border-[3px] border-white shadow-lg ring-1 ring-slate-900/10"
+                        className="relative z-10 h-16 w-16 border-2 border-white/90 shadow-lg ring-1 ring-slate-900/10"
                       />
                       <EntityAvatar
                         name=""
                         image={topThreeCreators[2]!.image}
                         size="md"
-                        className="h-14 w-14 -ml-3.5 border-[3px] border-white shadow-md ring-1 ring-slate-900/10"
+                        className="h-12 w-12 -ml-3 border-2 border-white/90 shadow-md ring-1 ring-slate-900/10"
                       />
                     </div>
                   ) : (
-                    <div className="flex h-20 w-20 items-center justify-center rounded-full border border-indigo-100 bg-indigo-50/80 px-3 shadow-sm">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/25 bg-white/15 px-3 shadow-sm backdrop-blur-md">
                       <img
                         src="/logo.png?v=20261205"
                         alt=""
                         width={116}
                         height={28}
-                        className="h-5 w-auto object-contain"
+                        className="h-4 w-auto object-contain brightness-0 invert"
                       />
                     </div>
                   )}
                 </div>
 
                 {/* Orbiting agency capability nodes */}
-                <div className="zp-cta-orbit pointer-events-none absolute inset-14 sm:inset-16">
+                <div className="zp-cta-orbit pointer-events-none absolute inset-11 sm:inset-12">
                   {[
                     { icon: Compass, label: "Strategy", pos: "left-1/2 top-0 -translate-x-1/2 -translate-y-1/2" },
                     { icon: Sparkles, label: "Creative", pos: "right-[6.7%] top-1/4 translate-x-1/2 -translate-y-1/2" },
@@ -626,7 +647,7 @@ export default async function HomePage() {
                     const Icon = node.icon;
                     return (
                       <div key={node.label} className={`absolute ${node.pos}`}>
-                        <div className="zp-cta-orbit-item flex h-11 w-11 items-center justify-center rounded-full border border-indigo-900/20 bg-slate-950/90 text-indigo-100 shadow-md backdrop-blur-md">
+                        <div className="zp-cta-orbit-item flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-950/75 text-indigo-100 shadow-md backdrop-blur-md">
                           <Icon className="h-4 w-4" />
                         </div>
                       </div>

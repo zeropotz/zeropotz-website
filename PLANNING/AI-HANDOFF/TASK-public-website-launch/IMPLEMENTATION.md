@@ -29,3 +29,27 @@ Preserved the existing header (`src/components/layout/site-header.tsx`) and hero
 - `npm run lint` (`eslint`): **Passed** (0 errors)
 - `npm run build` (`next build`): **Passed**
 - Verified `http://localhost:3001/` renders `Featured Creators` (auto-scrolling L-to-R with 12 live creators) and `Brands in the directory` (static scrollable row with 1 live brand) in the exact position between `What are you working on?` and `Our Process`.
+
+## 4. Homepage Audit Fixes (`Zeropotz_Homepage_Fixes.md`)
+
+1. **Hero & SEO Signals:**
+   - Updated homepage metadata (`title`: `Influencer Marketing Agency for Brands | zeropotz`, `description`, `openGraph`, `twitter`) and added `buildWebSiteJsonLd()` alongside updated `buildOrganizationJsonLd()` (`zeropotz` lowercase branding) in `src/lib/seo.ts` and `src/app/page.tsx`.
+   - Updated Hero `H1` (`Influencer marketing agency for brands`) and supporting intro copy while preserving the two-mode directory search (`HeroPlannerSearch`) and `"Or start a managed campaign brief"` link below the search bar.
+2. **Services (`ServiceSkeletonCards`):**
+   - Updated card copy to service descriptions (*Campaign Strategy*, *Creative & Content*, *Influencer Marketing*) with aligned `min-h-[84px]` text blocks and sequential skeleton animations (disabled under `prefers-reduced-motion`).
+3. **Trust Strip:**
+   - Replaced unverified numerical/rating claims with 4 verified agency highlights (`Curated`, `3-in-1`, `100%`, `Single team`) in a compact `grid-cols-2 lg:grid-cols-4` strip.
+4. **What Are You Working On? (`WorkingOnBentoGrid`):**
+   - Restored visible `"Discuss a project"` affordances on each of the 4 bento cards while keeping one `<Link>` keyboard stop per card.
+5. **Directory Rows (`ProfileMarqueeRow`, `CreatorCard`, `BrandCard`):**
+   - Added `inert` to duplicated marquee items, nested card headings at `<h4>` (`headingAs="h4"`), and added a directory-outage fallback block linking to `/creators` and `/brands`.
+6. **Process (`ProcessShowcase`), FAQ (`FaqAccordion`), and Closing CTA:**
+   - Consolidated Process stage controls to the 5 left buttons, added a Pause/Resume toggle for auto-progression, and retained all 5 stage descriptions in rendered HTML (`sr-only`).
+   - Added `scroll-mt-24` offset to `#faq` / `#faq-heading` below the fixed header.
+   - Reduced Closing CTA orbit scale (`max-w-[300px] sm:max-w-[320px]`) with a translucent lilac glass treatment (`bg-indigo-200/12 backdrop-blur-md`).
+7. **Verification:**
+   - `npm run lint`: **Passed** (0 errors, 7 existing `<img>` warnings)
+   - `npm run typecheck`: **Passed**
+   - `npm test`: **5/5 passed**
+   - `npm run build`: **Passed** (14/14 static/dynamic routes compiled)
+   - Screenshots saved under `<appDataDir>/brain/4bfb6eb0-5afa-48c5-b409-daad63aa7fb2/scratch/` (`before-{390,768,1440}.png`, `after-{390,768,1440}.png`).

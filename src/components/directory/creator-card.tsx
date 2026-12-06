@@ -8,9 +8,16 @@ import { ShareButton } from "@/components/directory/share-button";
 import { formatLocationLabel, formatPlatformLabel } from "@/lib/seo";
 import type { PublicCreatorListItem } from "@/lib/types";
 
-export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
+export function CreatorCard({
+  creator,
+  headingAs = "h2",
+}: {
+  creator: PublicCreatorListItem;
+  headingAs?: "h2" | "h3" | "h4";
+}) {
   const href = `/creators/${creator.slug}`;
   const locationLabel = formatLocationLabel(creator.creatorLocation);
+  const Heading = headingAs;
 
   return (
     <article className="relative flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-2xs transition-all duration-150 hover:border-indigo-200 hover:shadow-md hover:shadow-slate-200/50">
@@ -19,7 +26,7 @@ export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
           <div className="flex min-w-0 items-center gap-2.5">
             <EntityAvatar name={creator.displayName} image={creator.image} size="sm" />
             <div className="min-w-0">
-              <h2 className="flex items-center gap-1 text-sm font-semibold text-slate-900">
+              <Heading className="flex items-center gap-1 text-sm font-semibold text-slate-900">
                 <Link
                   href={href}
                   className="truncate rounded-sm after:absolute after:inset-0 after:z-0 hover:text-indigo-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
@@ -27,7 +34,7 @@ export function CreatorCard({ creator }: { creator: PublicCreatorListItem }) {
                   {creator.displayName}
                 </Link>
                 <VerificationBadge badge={creator.verificationBadge} size="xs" />
-              </h2>
+              </Heading>
               {creator.categories.length > 0 ? (
                 <p className="truncate text-xs text-slate-500">
                   {creator.categories.map((c) => c.label).join(" · ")}
