@@ -194,6 +194,12 @@ export function buildCreatorJsonLd(creator: PublicCreatorDetail) {
   if (creator.languages.length > 0) {
     person.knowsLanguage = creator.languages.map((l) => l.label);
   }
+  const sameAs = (creator.socialLinks ?? [])
+    .map((l) => l.profileUrl)
+    .filter((u): u is string => Boolean(u));
+  if (sameAs.length > 0) {
+    person.sameAs = sameAs;
+  }
 
   if (creator.indexEligible) {
     return {
@@ -225,6 +231,13 @@ export function buildBrandJsonLd(brand: PublicBrandDetail) {
   }
   if (brand.operatingRegion) {
     org.areaServed = brand.operatingRegion;
+  }
+  const sameAs = [
+    ...(brand.website ? [brand.website] : []),
+    ...(brand.socialLinks ?? []).map((l) => l.profileUrl).filter(Boolean),
+  ];
+  if (sameAs.length > 0) {
+    org.sameAs = sameAs;
   }
 
   if (brand.indexEligible) {

@@ -25,7 +25,7 @@ import {
   getStaticPageRobots,
 } from "@/lib/seo";
 import { buttonVariants } from "@/components/ui/button";
-import { EntityAvatar } from "@/components/ui/entity-avatar";
+import { RotatingCtaAvatarCluster } from "@/components/directory/rotating-creator-avatars";
 import { CreatorCard } from "@/components/directory/creator-card";
 import { BrandCard } from "@/components/directory/brand-card";
 import { HeroPlannerSearch } from "@/components/directory/hero-planner-search";
@@ -156,16 +156,15 @@ export default async function HomePage() {
   const creatorSignUpUrl = buildAppSignUpUrl("creator");
 
   const [creatorsRes, brandsRes] = await Promise.all([
-    listCreators({ page: 1, limit: 12 }),
+    listCreators({ page: 1, limit: 48 }),
     listBrands({ page: 1, limit: 12 }),
   ]);
 
   const previewCreators = creatorsRes.status === "ok" ? creatorsRes.data.data : [];
   const previewBrands = brandsRes.status === "ok" ? brandsRes.data.data : [];
   const creatorsWithImages = previewCreators.filter((c) => Boolean(c.image?.assetId));
-  const topThreeCreators = (
-    creatorsWithImages.length >= 3 ? creatorsWithImages : previewCreators
-  ).slice(0, 3);
+  const rotatingCreatorPool =
+    creatorsWithImages.length >= 3 ? creatorsWithImages : previewCreators;
 
   return (
     <div>
@@ -613,40 +612,9 @@ export default async function HomePage() {
                 {/* Orbit ring */}
                 <div className="pointer-events-none absolute inset-11 rounded-full border border-dashed border-indigo-200/35 sm:inset-12" />
 
-                {/* Centerpiece: top 3 creator avatars (or zeropotz mark fallback) */}
+                {/* Centerpiece: rotating creator avatars across all listed influencers */}
                 <div className="relative z-10 flex h-full w-full items-center justify-center">
-                  {topThreeCreators.length === 3 ? (
-                    <div className="flex items-center justify-center">
-                      <EntityAvatar
-                        name=""
-                        image={topThreeCreators[1]!.image}
-                        size="md"
-                        className="h-12 w-12 -mr-3 border-2 border-white/90 shadow-md ring-1 ring-slate-900/10"
-                      />
-                      <EntityAvatar
-                        name=""
-                        image={topThreeCreators[0]!.image}
-                        size="lg"
-                        className="relative z-10 h-16 w-16 border-2 border-white/90 shadow-lg ring-1 ring-slate-900/10"
-                      />
-                      <EntityAvatar
-                        name=""
-                        image={topThreeCreators[2]!.image}
-                        size="md"
-                        className="h-12 w-12 -ml-3 border-2 border-white/90 shadow-md ring-1 ring-slate-900/10"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/25 bg-white/15 px-3 shadow-sm backdrop-blur-md">
-                      <img
-                        src="/logo.png?v=20261205"
-                        alt=""
-                        width={116}
-                        height={28}
-                        className="h-4 w-auto object-contain brightness-0 invert"
-                      />
-                    </div>
-                  )}
+                  <RotatingCtaAvatarCluster creators={rotatingCreatorPool} initialOffset={8} />
                 </div>
 
                 {/* Orbiting agency capability nodes */}

@@ -136,7 +136,7 @@ export function CampaignInquiryForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Riya Mehta"
-            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
+            className="min-h-[44px] w-full rounded-full border border-slate-200 bg-white px-4 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
           />
         </div>
 
@@ -151,7 +151,7 @@ export function CampaignInquiryForm({
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="e.g. Monsoon Pantry"
-            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
+            className="min-h-[44px] w-full rounded-full border border-slate-200 bg-white px-4 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
           />
         </div>
       </div>
@@ -168,7 +168,7 @@ export function CampaignInquiryForm({
             value={workEmail}
             onChange={(e) => setWorkEmail(e.target.value)}
             placeholder="you@company.com"
-            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
+            className="min-h-[44px] w-full rounded-full border border-slate-200 bg-white px-4 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
           />
         </div>
 
@@ -183,7 +183,7 @@ export function CampaignInquiryForm({
             value={targetMarketOrLanguage}
             onChange={(e) => setTargetMarketOrLanguage(e.target.value)}
             placeholder="e.g. Gujarat · Gujarati & Hindi"
-            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
+            className="min-h-[44px] w-full rounded-full border border-slate-200 bg-white px-4 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
           />
         </div>
       </div>
@@ -199,7 +199,7 @@ export function CampaignInquiryForm({
           value={goal}
           onChange={(e) => setGoal(e.target.value)}
           placeholder="Tell us about your product launch, target audience, and deliverables..."
-          className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
+          className="w-full rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-900 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
         />
       </div>
 
@@ -214,7 +214,7 @@ export function CampaignInquiryForm({
             value={timeline}
             onChange={(e) => setTimeline(e.target.value)}
             placeholder="e.g. Next 4 weeks"
-            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900"
+            className="min-h-[44px] w-full rounded-full border border-slate-200 bg-white px-4 text-sm text-slate-900"
           />
         </div>
 
@@ -226,7 +226,7 @@ export function CampaignInquiryForm({
             id="inquiry-budget"
             value={budgetBand}
             onChange={(e) => setBudgetBand(e.target.value)}
-            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
+            className="min-h-[44px] w-full rounded-full border border-slate-200 bg-white px-4 text-sm text-slate-900"
           >
             <option value="">Prefer to discuss</option>
             <option value="under-1l">Under ₹1,00,000</option>
@@ -246,7 +246,7 @@ export function CampaignInquiryForm({
             value={preferredCreatorName}
             onChange={(e) => setPreferredCreatorName(e.target.value)}
             placeholder="Creator name or slug"
-            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900"
+            className="min-h-[44px] w-full rounded-full border border-slate-200 bg-white px-4 text-sm text-slate-900"
           />
         </div>
       </div>
