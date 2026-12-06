@@ -10,6 +10,7 @@ import {
   Clock,
   ExternalLink,
   Facebook,
+  HelpCircle,
   Instagram,
   Languages,
   Layers,
@@ -25,10 +26,12 @@ import {
   buildBreadcrumbJsonLd,
   buildCanonicalUrl,
   buildCreatorJsonLd,
+  buildFaqPageJsonLd,
   formatLocationLabel,
   formatMetricCount,
   formatPlatformLabel,
   getProfileRobots,
+  safeJsonLdStringify,
 } from "@/lib/seo";
 import { EntityAvatar } from "@/components/ui/entity-avatar";
 import { Badge } from "@/components/ui/badge";
@@ -36,6 +39,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
 import { ProfileSocialCards } from "@/components/directory/profile-social-cards";
+import { ProfileFaqsSection } from "@/components/directory/profile-faqs-section";
 import { FollowerGrowthPanel } from "@/components/directory/follower-growth-panel";
 import { CreatorCard } from "@/components/directory/creator-card";
 import { OutageBanner } from "@/components/directory/outage-banner";
@@ -160,6 +164,9 @@ export default async function CreatorProfilePage({ params }: { params: Params })
   const hasGrowth = followerHistory.length > 0;
   const portfolio = creator.portfolio ?? [];
   const hasCollaborations = portfolio.length > 0;
+  const faqs = creator.faqs ?? [];
+  const hasFaqs = faqs.length > 0;
+  const faqJsonLd = buildFaqPageJsonLd(canonicalPath, faqs);
   const hasRelated = relatedCreators.length > 0;
 
   const groupedCollaborations = portfolio.reduce<
@@ -182,6 +189,7 @@ export default async function CreatorProfilePage({ params }: { params: Params })
     hasPlatformStats ? { id: "platform-stats", label: "Platform stats", Icon: BarChart3 } : null,
     hasGrowth ? { id: "growth", label: "Growth", Icon: BarChart3 } : null,
     hasCollaborations ? { id: "brands", label: "Brand collaborations", Icon: Briefcase } : null,
+    hasFaqs ? { id: "faqs", label: "FAQs", Icon: HelpCircle } : null,
     hasRelated ? { id: "related-creators", label: "Related creators", Icon: Users } : null,
   ].filter((x): x is NonNullable<typeof x> => Boolean(x));
 
@@ -193,8 +201,14 @@ export default async function CreatorProfilePage({ params }: { params: Params })
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(creatorJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(creatorJsonLd) }}
       />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(faqJsonLd) }}
+        />
+      ) : null}
 
       <nav aria-label="Breadcrumb" className="mb-4">
         <Link
@@ -619,6 +633,8 @@ export default async function CreatorProfilePage({ params }: { params: Params })
               </div>
             </section>
           ) : null}
+
+          <ProfileFaqsSection items={faqs} />
 
         </div>
       </div>

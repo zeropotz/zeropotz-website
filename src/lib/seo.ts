@@ -4,6 +4,7 @@ import type {
   PublicBrandDetail,
   PublicCreatorDetail,
   PublicCreatorLocation,
+  PublicDirectoryFaqItem,
 } from "@/lib/types";
 
 export interface CreatorDirectoryFilters {
@@ -253,4 +254,28 @@ export function buildBrandJsonLd(brand: PublicBrandDetail) {
     "@context": "https://schema.org",
     ...org,
   };
+}
+
+export function buildFaqPageJsonLd(
+  canonicalPath: string,
+  faqs: PublicDirectoryFaqItem[] | undefined | null
+) {
+  if (!faqs || faqs.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${buildCanonicalUrl(canonicalPath)}#faqs`,
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function safeJsonLdStringify(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
