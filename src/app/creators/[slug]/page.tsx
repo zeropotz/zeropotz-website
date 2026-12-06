@@ -29,6 +29,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
 import { SocialIconLinks } from "@/components/directory/social-icon-links";
+import { CreatorInsightsTabs } from "@/components/directory/creator-insights-tabs";
 import { OutageBanner } from "@/components/directory/outage-banner";
 
 export const dynamic = "force-dynamic";
@@ -113,7 +114,6 @@ export default async function CreatorProfilePage({ params }: { params: Params })
     { name: creator.displayName, path: canonicalPath },
   ]);
 
-  const hasAbout = Boolean(creator.about || creator.summary);
   const hasMetrics = creator.metrics.length > 0;
 
   return (
@@ -275,59 +275,60 @@ export default async function CreatorProfilePage({ params }: { params: Params })
           </div>
         </aside>
 
-        {/* About (Main column) */}
-        {hasAbout ? (
-          <section className="rounded-[16px] border border-slate-200/90 bg-white p-5 shadow-2xs sm:rounded-[18px] md:col-start-1">
-            <h2 className="text-base font-bold text-slate-900">About</h2>
-            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
-              {creator.about || creator.summary}
-            </p>
-          </section>
-        ) : null}
+        {/* Revamped Overview, Bio, Social Stats & Graphs, Starting Rates, Campaigns & Portfolio */}
+        <div className="md:col-start-1 space-y-4">
+          <CreatorInsightsTabs
+            about={creator.about || creator.summary}
+            platformStats={creator.platformStats}
+            followerHistory={creator.followerHistory}
+            startingRates={creator.startingRates}
+            portfolio={creator.portfolio}
+            campaignSummary={creator.campaignSummary}
+          />
 
-        {/* Metrics (Main column) */}
-        {hasMetrics ? (
-          <section className="rounded-[16px] border border-slate-200/90 bg-white p-5 shadow-2xs sm:rounded-[18px] md:col-start-1">
-            <h2 className="text-base font-bold text-slate-900">Metrics</h2>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {creator.metrics.map((metric) => {
-                const platformKey = metric.platform.toLowerCase();
-                const PlatformIcon =
-                  platformKey === "instagram"
-                    ? Instagram
-                    : platformKey === "youtube"
-                      ? Youtube
-                      : platformKey === "facebook"
-                        ? Facebook
-                        : null;
+          {hasMetrics ? (
+            <section className="rounded-[16px] border border-slate-200/90 bg-white p-5 shadow-2xs sm:rounded-[18px]">
+              <h2 className="text-base font-bold text-slate-900">Metrics</h2>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {creator.metrics.map((metric) => {
+                  const platformKey = metric.platform.toLowerCase();
+                  const PlatformIcon =
+                    platformKey === "instagram"
+                      ? Instagram
+                      : platformKey === "youtube"
+                        ? Youtube
+                        : platformKey === "facebook"
+                          ? Facebook
+                          : null;
 
-                return (
-                  <div
-                    key={`${metric.platform}-${metric.type}`}
-                    className="flex items-start gap-3 rounded-[14px] border border-slate-200/80 bg-slate-50/70 px-4 py-3.5"
-                  >
-                    {PlatformIcon ? (
-                      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-indigo-100 bg-indigo-50/80 text-[#4F39F6]">
-                        <PlatformIcon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                    ) : null}
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-slate-500">
-                        {metric.sourceLabel} {metric.type}
-                      </div>
-                      <div className="mt-0.5 text-2xl font-extrabold text-slate-950 tabular-nums">
-                        {formatMetricCount(metric.value)}
-                      </div>
-                      <div className="mt-0.5 text-[11px] text-slate-500">
-                        As of {new Date(metric.observedAt).toLocaleDateString("en-IN")}
+                  return (
+                    <div
+                      key={`${metric.platform}-${metric.type}`}
+                      className="flex items-start gap-3 rounded-[14px] border border-slate-200/80 bg-slate-50/70 px-4 py-3.5"
+                    >
+                      {PlatformIcon ? (
+                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-indigo-100 bg-indigo-50/80 text-[#4F39F6]">
+                          <PlatformIcon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                      ) : null}
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-slate-500">
+                          {metric.sourceLabel} {metric.type}
+                        </div>
+                        <div className="mt-0.5 text-2xl font-extrabold text-slate-950 tabular-nums">
+                          {formatMetricCount(metric.value)}
+                        </div>
+                        <div className="mt-0.5 text-[11px] text-slate-500">
+                          As of {new Date(metric.observedAt).toLocaleDateString("en-IN")}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        ) : null}
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
+        </div>
       </div>
     </div>
   );
