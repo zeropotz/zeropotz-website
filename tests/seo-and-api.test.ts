@@ -61,7 +61,7 @@ describe("zeropotz-website SEO, routing, and API client", () => {
     process.env.APP_ORIGIN = "https://app.zeropotz.com";
     expect(buildAppSignUpUrl("brand")).toBe("https://app.zeropotz.com/signup?type=brand");
     expect(buildAppClaimStartUrl("cp_7v3nzq8k6f2t4j1b")).toBe(
-      "https://app.zeropotz.com/claim/start?target=cp_7v3nzq8k6f2t4j1b"
+      "https://app.zeropotz.com/signup?claimTarget=cp_7v3nzq8k6f2t4j1b"
     );
     expect(buildAppListingHelpUrl("bp_k8d6xg2ws3m4q9hv")).toBe(
       "https://app.zeropotz.com/listing-help/request?target=bp_k8d6xg2ws3m4q9hv"

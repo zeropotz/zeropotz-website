@@ -7,8 +7,15 @@ import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
 import type { PublicBrandListItem } from "@/lib/types";
 
-export function BrandCard({ brand }: { brand: PublicBrandListItem }) {
+export function BrandCard({
+  brand,
+  headingAs = "h2",
+}: {
+  brand: PublicBrandListItem;
+  headingAs?: "h2" | "h3" | "h4";
+}) {
   const href = `/brands/${brand.slug}`;
+  const Heading = headingAs;
 
   return (
     <article className="relative flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-2xs transition-all duration-150 hover:border-indigo-200 hover:shadow-md hover:shadow-slate-200/50">
@@ -17,7 +24,7 @@ export function BrandCard({ brand }: { brand: PublicBrandListItem }) {
           <div className="flex min-w-0 items-center gap-2.5">
             <EntityAvatar name={brand.displayName} image={brand.image} size="sm" />
             <div className="min-w-0">
-              <h2 className="flex items-center gap-1 text-sm font-semibold text-slate-900">
+              <Heading className="flex items-center gap-1 text-sm font-semibold text-slate-900">
                 <Link
                   href={href}
                   className="truncate rounded-sm after:absolute after:inset-0 after:z-0 hover:text-indigo-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
@@ -25,7 +32,7 @@ export function BrandCard({ brand }: { brand: PublicBrandListItem }) {
                   {brand.displayName}
                 </Link>
                 <VerificationBadge badge={brand.verificationBadge} size="xs" />
-              </h2>
+              </Heading>
               {brand.industry ? (
                 <div className="mt-0.5">
                   <Badge variant="secondary" className="px-2 py-0 text-[11px]">

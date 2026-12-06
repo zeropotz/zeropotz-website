@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ClipboardList, FileBarChart2, ShieldCheck } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildCanonicalUrl, getStaticPageRobots } from "@/lib/seo";
+import { buttonVariants } from "@/components/ui/button";
 
 export function generateMetadata(): Metadata {
   return {
@@ -41,14 +42,14 @@ export default function ForBrandsPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/start-a-campaign"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-medium text-white hover:bg-indigo-700"
+            className={buttonVariants({ variant: "default", size: "lg" })}
           >
             Start a Campaign
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/creators"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-medium text-slate-800 hover:bg-slate-50"
+            className={buttonVariants({ variant: "outline", size: "lg" })}
           >
             Explore Creators
           </Link>

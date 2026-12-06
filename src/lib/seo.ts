@@ -141,7 +141,22 @@ export function buildOrganizationJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,
     description:
-      "Public creator and brand directory by zeropotz for discovering approved creators and brands.",
+      "zeropotz is an influencer marketing agency for brands—uniting campaign strategy, creative production, and managed creator execution.",
+  };
+}
+
+export function buildWebSiteJsonLd() {
+  const siteUrl = getPublicSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "zeropotz",
+    url: siteUrl,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${siteUrl}/creators?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
   };
 }
 

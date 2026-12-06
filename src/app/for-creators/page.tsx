@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, Briefcase, ShieldCheck, Wallet } from "lucide-react";
 import { buildAppSignInUrl, buildAppSignUpUrl } from "@/lib/env";
 import { buildBreadcrumbJsonLd, buildCanonicalUrl, getStaticPageRobots } from "@/lib/seo";
+import { buttonVariants } from "@/components/ui/button";
 
 export function generateMetadata(): Metadata {
   return {
@@ -44,14 +45,14 @@ export default function ForCreatorsPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={signUpUrl}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-medium text-white hover:bg-indigo-700"
+            className={buttonVariants({ variant: "default", size: "lg" })}
           >
             Create Creator Account
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <Link
             href="/creators"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-medium text-slate-800 hover:bg-slate-50"
+            className={buttonVariants({ variant: "outline", size: "lg" })}
           >
             Find Your Listing
           </Link>

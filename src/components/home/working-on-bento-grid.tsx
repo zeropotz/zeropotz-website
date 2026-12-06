@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArrowUpRight,
   Calendar,
   Check,
   MapPin,
@@ -34,6 +35,13 @@ export function WorkingOnBentoGrid({
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
             Plan creator reviews, launch-week content, and product demos.
           </p>
+          <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600">
+            Discuss a project
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </span>
         </div>
 
         {/* Minimal launch milestone strip */}
@@ -96,6 +104,13 @@ export function WorkingOnBentoGrid({
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
             Drive attendance and extend the event with creator coverage.
           </p>
+          <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600">
+            Discuss a project
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </span>
         </div>
       </Link>
 
@@ -132,6 +147,13 @@ export function WorkingOnBentoGrid({
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
             Find regional-language creators and tailor the creative to their audience.
           </p>
+          <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600">
+            Discuss a project
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </span>
         </div>
       </Link>
 
@@ -150,6 +172,13 @@ export function WorkingOnBentoGrid({
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
             Coordinate multiple creators, approvals, and reporting in one campaign.
           </p>
+          <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600">
+            Discuss a project
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </span>
         </div>
 
         {/* Minimal creator roster pill + approval rows */}

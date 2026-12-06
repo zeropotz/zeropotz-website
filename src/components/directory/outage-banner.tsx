@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertTriangle, RotateCw } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 
 export function OutageBanner({ retryHref }: { retryHref?: string }) {
   return (
@@ -28,7 +29,7 @@ export function OutageBanner({ retryHref }: { retryHref?: string }) {
               window.location.reload();
             }
           }}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          className={buttonVariants({ variant: "default", size: "default" })}
         >
           <RotateCw className="h-4 w-4" aria-hidden="true" />
           Try again

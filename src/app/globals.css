@@ -2,10 +2,16 @@
 
 :root {
   --font-dm-sans: "DM Sans";
+  --font-manrope: "Manrope";
+  --zp-gutter-x: clamp(1rem, 3vw, 2rem);
+  --zp-section-gap: clamp(3rem, 6vw, 5rem);
+  --zp-hero-pt: clamp(6.5rem, 10vw, 9rem);
+  --zp-hero-pb: clamp(4.25rem, 7vw, 6rem);
 }
 
 @theme {
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --color-background: #f8fafc;
   --color-foreground: #0f172a;
   --color-card: #ffffff;
@@ -25,11 +31,18 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-padding-top: 5.5rem;
+  }
   html,
   body {
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
+  }
+  section[id],
+  main [id] {
+    scroll-margin-top: 5.5rem;
   }
   body {
     @apply bg-background text-foreground antialiased selection:bg-indigo-600 selection:text-white;
@@ -41,6 +54,33 @@
   textarea {
     font-family: inherit;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.zp-hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.zp-section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.zp-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.zp-metric-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .tabular-nums {
@@ -108,7 +148,6 @@
 .zp-hero-blob {
   position: absolute;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 
 /* Soft diagonal light beam rising from bottom-left (matches reference sweep) */

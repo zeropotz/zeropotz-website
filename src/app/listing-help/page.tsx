@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, ShieldAlert } from "lucide-react";
 import { buildAppListingHelpUrl } from "@/lib/env";
 import { buildBreadcrumbJsonLd, buildCanonicalUrl, getStaticPageRobots } from "@/lib/seo";
+import { buttonVariants } from "@/components/ui/button";
 
 export function generateMetadata(): Metadata {
   return {
@@ -61,14 +62,14 @@ export default function ListingHelpPage() {
           <div className="mt-4 flex flex-wrap gap-3">
             <a
               href={intakeUrl}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-medium text-white hover:bg-indigo-700"
+              className={buttonVariants({ variant: "default", size: "lg" })}
             >
               Open listing help request
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link
               href="/privacy"
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               Read privacy policy
             </Link>

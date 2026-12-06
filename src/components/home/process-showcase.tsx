@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export interface ProcessStepItem {
@@ -15,8 +15,12 @@ const AUTO_ADVANCE_MS = 4000;
 
 export function ProcessShowcase({ steps }: { steps: ProcessStepItem[] }) {
   const [activeIndex, setActiveIndex] = React.useState(0);
-  const [paused, setPaused] = React.useState(false);
+  const [userPaused, setUserPaused] = React.useState(false);
+  const [hoverOrFocusPaused, setHoverOrFocusPaused] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
+  const [inView, setInView] = React.useState(true);
+  const [tabVisible, setTabVisible] = React.useState(true);
+  const containerRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
@@ -28,29 +32,54 @@ export function ProcessShowcase({ steps }: { steps: ProcessStepItem[] }) {
   }, []);
 
   React.useEffect(() => {
-    if (paused || reducedMotion || steps.length <= 1) return;
+    if (typeof document === "undefined") return;
+    const onVis = () => setTabVisible(document.visibilityState === "visible");
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  React.useEffect(() => {
+    if (typeof IntersectionObserver === "undefined" || !containerRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setInView(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const isAutoPlaying =
+    !userPaused && !hoverOrFocusPaused && !reducedMotion && inView && tabVisible && steps.length > 1;
+
+  React.useEffect(() => {
+    if (!isAutoPlaying) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % steps.length);
     }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [paused, reducedMotion, steps.length]);
+  }, [isAutoPlaying, steps.length]);
 
   const current = steps[activeIndex] ?? steps[0]!;
 
   return (
     <div
+      ref={containerRef}
       className="mt-8 grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
+      onMouseEnter={() => setHoverOrFocusPaused(true)}
+      onMouseLeave={() => setHoverOrFocusPaused(false)}
+      onFocusCapture={() => setHoverOrFocusPaused(true)}
       onBlurCapture={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setPaused(false);
+          setHoverOrFocusPaused(false);
         }
       }}
     >
-      {/* Left: 5 equal-height stage selector buttons */}
-      <div className="flex flex-col gap-3 lg:col-span-5">
+      {/* Left: Single accessible set of 5 stage selector controls */}
+      <div className="flex flex-col gap-3 lg:col-span-5" role="group" aria-label="Campaign process stages">
         {steps.map((item, idx) => {
           const isActive = idx === activeIndex;
           return (
@@ -98,44 +127,59 @@ export function ProcessShowcase({ steps }: { steps: ProcessStepItem[] }) {
 
       {/* Right: Dark indigo/violet stage detail panel */}
       <div className="zp-service-card flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] border border-indigo-400/20 p-6 shadow-lg sm:rounded-[36px] sm:p-8 lg:col-span-7">
-        {/* Top milestone stepper */}
-        <div className="flex items-center">
-          {steps.map((item, idx) => {
-            const isDone = idx < activeIndex;
-            const isCurrent = idx === activeIndex;
-            return (
-              <React.Fragment key={item.step}>
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Stage ${item.step}: ${item.title}`}
-                  className={cn(
-                    "flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full font-mono text-xs font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300",
-                    isCurrent
-                      ? "bg-indigo-500 text-white ring-4 ring-indigo-400/25"
-                      : isDone
-                      ? "bg-indigo-500/35 text-indigo-100 hover:bg-indigo-500/50"
-                      : "border border-white/15 bg-white/[0.06] text-indigo-200/75 hover:bg-white/15"
-                  )}
-                >
-                  {isDone ? <Check className="h-3.5 w-3.5" strokeWidth={2.75} /> : item.step}
-                </button>
-                {idx < steps.length - 1 ? (
-                  <div className="mx-2 h-0.5 flex-1 overflow-hidden rounded-full bg-white/12">
-                    <div
-                      className={cn(
-                        "h-full rounded-full bg-indigo-400 transition-all duration-300",
-                        idx < activeIndex ? "w-full" : "w-0"
-                      )}
-                    />
-                  </div>
-                ) : null}
-              </React.Fragment>
-            );
-          })}
+        {/* Top visual progress rail + Pause/Resume control */}
+        <div className="flex items-center gap-4">
+          <div className="flex flex-1 items-center" aria-hidden="true">
+            {steps.map((item, idx) => {
+              const isDone = idx < activeIndex;
+              const isCurrent = idx === activeIndex;
+              return (
+                <React.Fragment key={item.step}>
+                  <span
+                    className={cn(
+                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold transition-all duration-200",
+                      isCurrent
+                        ? "bg-indigo-500 text-white ring-4 ring-indigo-400/25"
+                        : isDone
+                        ? "bg-indigo-500/35 text-indigo-100"
+                        : "border border-white/15 bg-white/[0.06] text-indigo-200/75"
+                    )}
+                  >
+                    {isDone ? <Check className="h-3.5 w-3.5" strokeWidth={2.75} /> : item.step}
+                  </span>
+                  {idx < steps.length - 1 ? (
+                    <div className="mx-2 h-0.5 flex-1 overflow-hidden rounded-full bg-white/12">
+                      <div
+                        className={cn(
+                          "h-full rounded-full bg-indigo-400 transition-all duration-300",
+                          idx < activeIndex ? "w-full" : "w-0"
+                        )}
+                      />
+                    </div>
+                  ) : null}
+                </React.Fragment>
+              );
+            })}
+          </div>
+
+          {!reducedMotion ? (
+            <button
+              type="button"
+              onClick={() => setUserPaused((prev) => !prev)}
+              aria-pressed={userPaused}
+              aria-label={userPaused ? "Resume stage progression" : "Pause stage progression"}
+              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-indigo-100 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300"
+            >
+              {userPaused ? (
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
+          ) : null}
         </div>
 
-        {/* Stage title + split responsibility cards */}
+        {/* Active stage title + split responsibility cards */}
         <div className="flex flex-1 flex-col justify-end">
           <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
             {current.title}
@@ -155,6 +199,19 @@ export function ProcessShowcase({ steps }: { steps: ProcessStepItem[] }) {
               </p>
               <p className="mt-3 text-sm leading-relaxed text-indigo-50">{current.agency}</p>
             </div>
+          </div>
+
+          {/* Keep all 5 stage descriptions in rendered HTML for search and assistive tech */}
+          <div className="sr-only">
+            {steps.map((item) => (
+              <div key={item.step}>
+                <h4>
+                  {item.step}. {item.title}
+                </h4>
+                <p>Your team: {item.client}</p>
+                <p>zeropotz handles: {item.agency}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

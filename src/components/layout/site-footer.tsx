@@ -1,63 +1,6 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { AskAI } from "@/components/layout/ask-ai";
 import { buildAppSignInUrl, buildAppSignUpUrl } from "@/lib/env";
-
-const ASK_AI_QUERY = encodeURIComponent(
-  "Tell me about zeropotz (https://zeropotz.com), a marketing agency uniting campaign strategy, creative production, and influencer marketing."
-);
-
-const AI_ASSISTANTS = [
-  {
-    name: "Ask ChatGPT about zeropotz",
-    href: `https://chatgpt.com/?q=${ASK_AI_QUERY}`,
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-        <path d="M12 3.2c2.2 0 4.1 1.4 4.8 3.4 2.1.4 3.7 2.2 3.7 4.4 0 1.4-.6 2.7-1.7 3.6.5 2-.5 4.2-2.4 5.1-1.6.7-3.4.5-4.7-.5-1.5 1.3-3.8 1.4-5.5.1-1.6-1.2-2.2-3.4-1.5-5.3-1.4-1.4-1.7-3.6-.7-5.3.8-1.4 2.3-2.2 3.9-2.2.8-1.9 2.6-3.3 4.1-3.3Z" />
-        <circle cx="12" cy="12" r="2.2" />
-      </svg>
-    ),
-  },
-  {
-    name: "Ask Perplexity about zeropotz",
-    href: `https://www.perplexity.ai/search?q=${ASK_AI_QUERY}`,
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 3v18" />
-        <path d="M6.5 7.5 12 12l5.5-4.5" />
-        <path d="M6.5 16.5 12 12l5.5 4.5" />
-        <path d="M6.5 7.5v9" />
-        <path d="M17.5 7.5v9" />
-      </svg>
-    ),
-  },
-  {
-    name: "Ask Claude about zeropotz",
-    href: `https://claude.ai/new?q=${ASK_AI_QUERY}`,
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-        <path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 12M8.7 4.2l6.6 15.6M19.8 8.7 4.2 15.3" />
-      </svg>
-    ),
-  },
-  {
-    name: "Ask Gemini about zeropotz",
-    href: "https://gemini.google.com/app",
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
-        <path d="M12 3c.7 4.6 4.4 8.3 9 9-4.6.7-8.3 4.4-9 9-.7-4.6-4.4-8.3-9-9 4.6-.7 8.3-4.4 9-9Z" />
-      </svg>
-    ),
-  },
-  {
-    name: "Ask Meta AI about zeropotz",
-    href: "https://www.meta.ai/",
-    icon: (
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M7.5 16.5c-2 0-3.5-1.7-3.5-4.2C4 9.5 5.8 7.5 8 7.5c2 0 3.3 1.7 4 4.5.7-2.8 2-4.5 4-4.5 2.2 0 4 2 4 4.8 0 2.5-1.5 4.2-3.5 4.2-1.8 0-3.1-1.4-4.5-4.2-1.4 2.8-2.7 4.2-4.5 4.2Z" />
-      </svg>
-    ),
-  },
-];
 
 export function SiteFooter() {
   const signInUrl = buildAppSignInUrl();
@@ -65,7 +8,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-12 border-t border-slate-200/80 bg-white/80">
-      <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-[var(--zp-gutter-x)] py-12">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-4">
             <div className="space-y-3">
@@ -81,27 +24,7 @@ export function SiteFooter() {
               </p>
             </div>
 
-            <div className="space-y-3 pt-1">
-              <div className="inline-flex items-center gap-2 text-sm font-medium text-slate-900">
-                <Sparkles className="h-4 w-4 text-indigo-600" aria-hidden="true" />
-                <span>Ask AI about zeropotz</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                {AI_ASSISTANTS.map((ai) => (
-                  <a
-                    key={ai.name}
-                    href={ai.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={ai.name}
-                    title={ai.name}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/90 bg-white text-slate-600 shadow-2xs transition-colors hover:border-indigo-300 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                  >
-                    {ai.icon}
-                  </a>
-                ))}
-              </div>
-            </div>
+            <AskAI />
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
@@ -146,7 +69,7 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <a href={creatorSignUpUrl} className="text-slate-600 hover:text-indigo-700">
-                    Join as a creator
+                    Apply for access
                   </a>
                 </li>
               </ul>

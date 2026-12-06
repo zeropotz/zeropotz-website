@@ -36,7 +36,7 @@ export function buildAppSignUpUrl(type?: "creator" | "brand"): string {
 }
 
 export function buildAppClaimStartUrl(publicId: string): string {
-  return `${getAppOrigin()}/claim/start?target=${encodeURIComponent(publicId)}`;
+  return `${getAppOrigin()}/signup?claimTarget=${encodeURIComponent(publicId)}`;
 }
 
 export function buildAppListingHelpUrl(publicId?: string): string {
