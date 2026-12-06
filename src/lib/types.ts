@@ -36,6 +36,53 @@ export interface PublicDirectorySocialLink {
   engagementRate?: number | null;
 }
 
+export interface PublicDirectoryPlatformStat {
+  platform: string;
+  username?: string | null;
+  profileUrl?: string | null;
+  followersCount: number;
+  followingCount?: number | null;
+  mediaCount?: number | null;
+  channelViews?: number | null;
+  pageLikes?: number | null;
+  engagementRate?: number | null;
+  isVerified?: boolean;
+  lastRefreshedAt?: string | null;
+}
+
+export interface PublicDirectoryFollowerPoint {
+  platform: string;
+  followersCount: number;
+  recordedAt: string;
+}
+
+export interface PublicDirectoryStartingRates {
+  currency: string;
+  startingBudget?: number | null;
+  reelPrice?: number | null;
+  storyPrice?: number | null;
+  postPrice?: number | null;
+  ytIntegrationPrice?: number | null;
+  ytDedicatedPrice?: number | null;
+  fbPostPrice?: number | null;
+  fbReelPrice?: number | null;
+}
+
+export interface PublicDirectoryPortfolioItem {
+  id: string;
+  brandName: string;
+  campaignTitle?: string | null;
+  contentUrl?: string | null;
+  collaboratedAt?: string | null;
+}
+
+export interface PublicDirectoryCampaignSummary {
+  totalCampaigns: number;
+  completedCampaigns: number;
+  activeCampaigns: number;
+  recentBrands: string[];
+}
+
 export interface PublicCreatorLocation {
   city: string | null;
   region: string | null;
@@ -56,6 +103,7 @@ export interface PublicCreatorListItem {
   creatorType?: string | null;
   followersCount?: number | null;
   engagementRate?: number | null;
+  startingBudget?: number | null;
   socialLinks?: PublicDirectorySocialLink[];
   verificationBadge?: PublicDirectoryVerificationBadge | null;
   publicUpdatedAt: string;
@@ -64,6 +112,11 @@ export interface PublicCreatorListItem {
 export interface PublicCreatorDetail extends PublicCreatorListItem {
   about: string | null;
   metrics: PublicDirectoryMetric[];
+  platformStats?: PublicDirectoryPlatformStat[];
+  followerHistory?: PublicDirectoryFollowerPoint[];
+  startingRates?: PublicDirectoryStartingRates | null;
+  portfolio?: PublicDirectoryPortfolioItem[];
+  campaignSummary?: PublicDirectoryCampaignSummary | null;
   ownership: PublicDirectoryOwnership;
   indexEligible: boolean;
 }
