@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   BadgeCheck,
+  Clock,
   Facebook,
   Instagram,
   Languages,
@@ -28,7 +29,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { VerificationBadge } from "@/components/ui/verification-badge";
 import { ShareButton } from "@/components/directory/share-button";
-import { SocialIconLinks } from "@/components/directory/social-icon-links";
+import { ProfileSocialCards } from "@/components/directory/profile-social-cards";
 import { CreatorInsightsTabs } from "@/components/directory/creator-insights-tabs";
 import { OutageBanner } from "@/components/directory/outage-banner";
 
@@ -138,26 +139,19 @@ export default async function CreatorProfilePage({ params }: { params: Params })
       </nav>
 
       <div className="space-y-4 md:grid md:grid-cols-[minmax(0,1fr)_248px] md:items-start md:gap-5 md:space-y-0 min-[1101px]:grid-cols-[minmax(0,1fr)_310px] min-[1101px]:gap-6">
-        {/* Identity Card (Main column row 1) */}
-        <section className="overflow-hidden rounded-[16px] border border-slate-200/90 bg-white shadow-2xs sm:rounded-[18px] md:col-start-1">
-          <div className="relative h-20 overflow-hidden bg-gradient-to-r from-indigo-100/80 via-violet-50 to-sky-100/70 sm:h-24">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-12 -right-8 h-40 w-40 rounded-full border-[20px] border-indigo-200/35"
-            />
-          </div>
-
-          <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
+        {/* Identity Card (Admin-panel style, no cover banner) */}
+        <section className="rounded-[16px] border border-slate-200/90 bg-white p-5 shadow-2xs sm:rounded-[18px] sm:p-6 md:col-start-1">
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
+            <div className="flex min-w-0 items-start gap-4">
               <EntityAvatar
                 name={creator.displayName}
                 image={creator.image}
                 size="md"
-                className="-mt-10 h-20 w-20 shrink-0 text-lg ring-4 ring-white shadow-sm sm:-mt-11"
+                className="h-16 w-16 shrink-0 text-base ring-2 ring-indigo-100"
               />
-              <div className="min-w-0 flex-1 pt-1">
+              <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-[28px] sm:leading-tight">
+                  <h1 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
                     {creator.displayName}
                   </h1>
                   <VerificationBadge badge={creator.verificationBadge} size="md" />
@@ -175,13 +169,7 @@ export default async function CreatorProfilePage({ params }: { params: Params })
                   </p>
                 ) : null}
 
-                {creator.categories.length > 0 ? (
-                  <p className="mt-1 text-sm font-medium text-[#4F39F6]">
-                    {creator.categories.map((c) => c.label).join(" · ")}
-                  </p>
-                ) : null}
-
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-600 sm:text-sm">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
                   {locationLabel ? (
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
@@ -196,23 +184,46 @@ export default async function CreatorProfilePage({ params }: { params: Params })
                   ) : null}
                 </div>
 
-                {creator.socialLinks && creator.socialLinks.length > 0 ? (
-                  <SocialIconLinks
-                    links={creator.socialLinks}
-                    entityName={creator.displayName}
-                    className="mt-3"
-                  />
-                ) : creator.platforms.length > 0 ? (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {creator.platforms.map((platform) => (
-                      <Badge key={platform} variant="secondary" className="px-2.5 py-0.5 text-[11px]">
-                        {formatPlatformLabel(platform)}
+                {(creator.categories.length > 0 || creator.languages.length > 0) && (
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {creator.categories.map((c) => (
+                      <Badge key={c.id} variant="secondary" className="text-[11px]">
+                        {c.label}
+                      </Badge>
+                    ))}
+                    {creator.languages.map((l) => (
+                      <Badge key={l.id} variant="outline" className="text-[11px]">
+                        {l.label}
                       </Badge>
                     ))}
                   </div>
-                ) : null}
+                )}
               </div>
             </div>
+
+            <div className="shrink-0">
+              {creator.socialLinks && creator.socialLinks.length > 0 ? (
+                <ProfileSocialCards
+                  links={creator.socialLinks}
+                  entityName={creator.displayName}
+                />
+              ) : creator.platforms.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {creator.platforms.map((platform) => (
+                    <Badge key={platform} variant="secondary" className="px-2.5 py-0.5 text-[11px]">
+                      {formatPlatformLabel(platform)}
+                    </Badge>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              Updated {new Date(creator.publicUpdatedAt).toLocaleDateString("en-IN")}
+            </span>
           </div>
         </section>
 
@@ -279,6 +290,7 @@ export default async function CreatorProfilePage({ params }: { params: Params })
         <div className="md:col-start-1 space-y-4">
           <CreatorInsightsTabs
             about={creator.about || creator.summary}
+            originalBio={creator.originalBio}
             platformStats={creator.platformStats}
             followerHistory={creator.followerHistory}
             startingRates={creator.startingRates}
