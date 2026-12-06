@@ -12,6 +12,7 @@ import {
 import type { DirectoryListSort } from "@/lib/types";
 import { CreatorCard } from "@/components/directory/creator-card";
 import { CreatorFilters } from "@/components/directory/creator-filters";
+import { DirectoryHero } from "@/components/directory/directory-hero";
 import { DirectoryPaginationBar } from "@/components/directory/pagination";
 import { OutageBanner } from "@/components/directory/outage-banner";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -121,21 +122,42 @@ export default async function CreatorsDirectoryPage({
         })
       : null;
 
+  const hasAppliedQueryOrFilters = hasCreatorFiltersOrSearch(params);
+  const count = listRes.status === "ok" ? listRes.data.data.length : 0;
+  const resultsLabel =
+    listRes.status === "ok" ? (
+      count > 0 ? (
+        <span>
+          <strong className="font-bold text-slate-900">
+            {count} creator{count === 1 ? "" : "s"}
+          </strong>{" "}
+          <span className="text-xs text-slate-500">on page {params.page}</span>
+        </span>
+      ) : (
+        <span className="font-semibold text-slate-700">0 creators</span>
+      )
+    ) : (
+      <span className="font-semibold text-slate-700">Creators</span>
+    );
+
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
+    <div className="mx-auto max-w-[1280px] px-[var(--zp-gutter-x)] py-6 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <div className="mb-4">
-        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-          Explore creators
-        </h1>
-        <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-          Explore creator profiles by platform, content category, language, and creator location.
-        </p>
-      </div>
+      <DirectoryHero
+        mode="creators"
+        q={params.q}
+        appliedFacets={{
+          platform: params.platform,
+          category: params.category,
+          language: params.language,
+          location: params.location,
+          sort: params.sort,
+        }}
+      />
 
       <CreatorFilters
         q={params.q}
@@ -145,34 +167,29 @@ export default async function CreatorsDirectoryPage({
         location={params.location}
         sort={params.sort}
         facets={facets}
-      />
-
-      <div className="mt-6">
+        resultsLabel={resultsLabel}
+      >
         {listRes.status === "unavailable" ? (
           <OutageBanner />
-        ) : listRes.status !== "ok" ? (
+        ) : listRes.status !== "ok" || listRes.data.data.length === 0 ? (
           <EmptyState
             icon={Users}
-            title="No creators found"
-            description="Try a different name or clear a filter."
-            actionLabel="Clear filters"
-            actionHref="/creators"
-          />
-        ) : listRes.data.data.length === 0 ? (
-          <EmptyState
-            icon={Users}
-            title="No creators found"
-            description="Try a different name or clear a filter."
-            actionLabel="Clear filters"
-            actionHref="/creators"
+            title={
+              hasAppliedQueryOrFilters
+                ? "No creators match your search or filters"
+                : "No creators published yet"
+            }
+            description={
+              hasAppliedQueryOrFilters
+                ? "Try a different creator name or clear your active filters."
+                : "Approved creator profiles will appear here once published."
+            }
+            actionLabel={hasAppliedQueryOrFilters ? "Clear filters" : undefined}
+            actionHref={hasAppliedQueryOrFilters ? "/creators" : undefined}
           />
         ) : (
           <>
-            <p className="mb-4 text-xs font-medium text-slate-500" aria-live="polite">
-              Showing {listRes.data.data.length} creator
-              {listRes.data.data.length === 1 ? "" : "s"} on page {params.page}
-            </p>
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {listRes.data.data.map((creator) => (
                 <CreatorCard key={creator.publicId} creator={creator} />
               ))}
@@ -185,7 +202,7 @@ export default async function CreatorsDirectoryPage({
             />
           </>
         )}
-      </div>
+      </CreatorFilters>
     </div>
   );
 }

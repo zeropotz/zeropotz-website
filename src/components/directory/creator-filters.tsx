@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Search, SlidersHorizontal, X } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 import { buildCreatorDirectoryHref, formatLocationLabel, formatPlatformLabel } from "@/lib/seo";
 import type { CreatorFacets, DirectoryListSort } from "@/lib/types";
+import { DirectoryFilterLayout } from "@/components/directory/directory-filter-layout";
+import { FilterSelect } from "@/components/ui/filter-select";
 
 interface CreatorFiltersProps {
   q: string;
@@ -15,6 +15,8 @@ interface CreatorFiltersProps {
   location: string;
   sort: DirectoryListSort;
   facets: CreatorFacets | null;
+  resultsLabel: React.ReactNode;
+  children: React.ReactNode;
 }
 
 export function CreatorFilters({
@@ -25,35 +27,36 @@ export function CreatorFilters({
   location,
   sort,
   facets,
+  resultsLabel,
+  children,
 }: CreatorFiltersProps) {
   const router = useRouter();
-  const [searchValue, setSearchValue] = React.useState(q);
   const [platformValue, setPlatformValue] = React.useState(platform);
   const [categoryValue, setCategoryValue] = React.useState(category);
   const [languageValue, setLanguageValue] = React.useState(language);
   const [locationValue, setLocationValue] = React.useState(location);
   const [sortValue, setSortValue] = React.useState<DirectoryListSort>(sort);
-  const [sheetOpen, setSheetOpen] = React.useState(false);
 
-  React.useEffect(() => {
-    setSearchValue(q);
+  const syncFromUrl = React.useCallback(() => {
     setPlatformValue(platform);
     setCategoryValue(category);
     setLanguageValue(language);
     setLocationValue(location);
     setSortValue(sort);
-  }, [q, platform, category, language, location, sort]);
+  }, [platform, category, language, location, sort]);
 
   React.useEffect(() => {
-    if (!sheetOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSheetOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [sheetOpen]);
+    syncFromUrl();
+  }, [syncFromUrl]);
 
   const appliedCount = [platform, category, language, location].filter(Boolean).length;
+
+  const platformOptions = React.useMemo(() => {
+    const raw = facets?.platforms?.length
+      ? facets.platforms
+      : ["facebook", "instagram", "youtube"];
+    return [...raw].sort((a, b) => formatPlatformLabel(a).localeCompare(formatPlatformLabel(b)));
+  }, [facets]);
 
   const locationOptions = React.useMemo(() => {
     if (!facets?.locations) return [];
@@ -70,321 +73,117 @@ export function CreatorFilters({
     return items;
   }, [facets]);
 
-  function applyFilters(next?: Partial<CreatorFiltersProps>) {
+  function handleApply() {
     const href = buildCreatorDirectoryHref({
-      q: next?.q ?? searchValue,
-      platform: next?.platform ?? platformValue,
-      category: next?.category ?? categoryValue,
-      language: next?.language ?? languageValue,
-      location: next?.location ?? locationValue,
-      sort: next?.sort ?? sortValue,
+      q,
+      platform: platformValue,
+      category: categoryValue,
+      language: languageValue,
+      location: locationValue,
+      sort: sortValue,
       page: 1,
     });
-    setSheetOpen(false);
     router.push(href);
   }
 
-  function clearAll() {
-    setSearchValue("");
+  function handleReset() {
     setPlatformValue("");
     setCategoryValue("");
     setLanguageValue("");
     setLocationValue("");
     setSortValue("az");
-    setSheetOpen(false);
-    router.push("/creators");
+  }
+
+  function renderFields(scope: "sidebar" | "sheet") {
+    const prefix = `creator-${scope}`;
+    return (
+      <>
+        <FilterSelect
+          id={`${prefix}-platform`}
+          label="Platform"
+          value={platformValue}
+          active={Boolean(platformValue)}
+          onChange={(e) => setPlatformValue(e.target.value)}
+        >
+          <option value="">All platforms</option>
+          {platformOptions.map((p) => (
+            <option key={p} value={p}>
+              {formatPlatformLabel(p)}
+            </option>
+          ))}
+        </FilterSelect>
+
+        <FilterSelect
+          id={`${prefix}-category`}
+          label="Content category"
+          value={categoryValue}
+          active={Boolean(categoryValue)}
+          onChange={(e) => setCategoryValue(e.target.value)}
+        >
+          <option value="">All categories</option>
+          {(facets?.categories ?? []).map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.label}
+            </option>
+          ))}
+        </FilterSelect>
+
+        <FilterSelect
+          id={`${prefix}-language`}
+          label="Content language"
+          value={languageValue}
+          active={Boolean(languageValue)}
+          onChange={(e) => setLanguageValue(e.target.value)}
+        >
+          <option value="">All languages</option>
+          {(facets?.languages ?? []).map((l) => (
+            <option key={l.id} value={l.id}>
+              {l.label}
+            </option>
+          ))}
+        </FilterSelect>
+
+        <FilterSelect
+          id={`${prefix}-location`}
+          label="Creator location"
+          value={locationValue}
+          active={Boolean(locationValue)}
+          onChange={(e) => setLocationValue(e.target.value)}
+        >
+          <option value="">All locations</option>
+          {locationOptions.map((loc) => (
+            <option key={loc.value} value={loc.value}>
+              {loc.label}
+            </option>
+          ))}
+        </FilterSelect>
+
+        <FilterSelect
+          id={`${prefix}-sort`}
+          label="Sort by"
+          value={sortValue}
+          active={sortValue !== "az"}
+          onChange={(e) =>
+            setSortValue(e.target.value === "relevance" ? "relevance" : "az")
+          }
+        >
+          <option value="az">Name (A–Z)</option>
+          <option value="relevance">Relevance</option>
+        </FilterSelect>
+      </>
+    );
   }
 
   return (
-    <section aria-label="Filter creators" className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          applyFilters();
-        }}
-        className="flex flex-col gap-2.5"
-      >
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <div className="relative flex-1">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
-              aria-hidden="true"
-            />
-            <label htmlFor="creator-search-q" className="sr-only">
-              Search creators by name
-            </label>
-            <input
-              id="creator-search-q"
-              type="search"
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Search creators..."
-              maxLength={80}
-              className="min-h-[44px] sm:min-h-[36px] sm:h-9 w-full rounded-xl border border-slate-200 bg-white pr-3.5 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-2 focus:outline-indigo-600/20"
-            />
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSheetOpen(true)}
-              className={buttonVariants({ variant: "outline", className: "flex-1 sm:flex-none md:hidden" })}
-            >
-              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-              Filters
-              {appliedCount > 0 ? (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 text-xs font-semibold text-white">
-                  {appliedCount}
-                </span>
-              ) : null}
-            </button>
-
-            <button
-              type="submit"
-              className={buttonVariants({ variant: "default" })}
-            >
-              Search
-            </button>
-
-            {q || appliedCount > 0 || sort !== "az" ? (
-              <button
-                type="button"
-                onClick={clearAll}
-                className={buttonVariants({ variant: "outline" })}
-              >
-                Clear
-              </button>
-            ) : null}
-          </div>
-        </div>
-
-        <div className="hidden grid-cols-2 gap-2 md:grid lg:grid-cols-5">
-          <div>
-            <label htmlFor="filter-platform" className="mb-1 block text-[11px] font-medium text-slate-600">
-              Platform
-            </label>
-            <select
-              id="filter-platform"
-              value={platformValue}
-              onChange={(e) => {
-                setPlatformValue(e.target.value);
-                applyFilters({ platform: e.target.value });
-              }}
-              className="min-h-[44px] sm:min-h-[36px] sm:h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs sm:text-sm text-slate-900"
-            >
-              <option value="">All platforms</option>
-              {(facets?.platforms ?? ["instagram", "youtube", "facebook"]).map((p) => (
-                <option key={p} value={p}>
-                  {formatPlatformLabel(p)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-category" className="mb-1 block text-xs font-medium text-slate-600">
-              Content categories
-            </label>
-            <select
-              id="filter-category"
-              value={categoryValue}
-              onChange={(e) => {
-                setCategoryValue(e.target.value);
-                applyFilters({ category: e.target.value });
-              }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
-            >
-              <option value="">All categories</option>
-              {(facets?.categories ?? []).map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-language" className="mb-1 block text-xs font-medium text-slate-600">
-              Content languages
-            </label>
-            <select
-              id="filter-language"
-              value={languageValue}
-              onChange={(e) => {
-                setLanguageValue(e.target.value);
-                applyFilters({ language: e.target.value });
-              }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
-            >
-              <option value="">All languages</option>
-              {(facets?.languages ?? []).map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-location" className="mb-1 block text-xs font-medium text-slate-600">
-              Creator location
-            </label>
-            <select
-              id="filter-location"
-              value={locationValue}
-              onChange={(e) => {
-                setLocationValue(e.target.value);
-                applyFilters({ location: e.target.value });
-              }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
-            >
-              <option value="">All locations</option>
-              {locationOptions.map((loc) => (
-                <option key={loc.value} value={loc.value}>
-                  {loc.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="filter-sort" className="mb-1 block text-xs font-medium text-slate-600">
-              Sort
-            </label>
-            <select
-              id="filter-sort"
-              value={sortValue}
-              onChange={(e) => {
-                const nextSort = e.target.value === "relevance" ? "relevance" : "az";
-                setSortValue(nextSort);
-                applyFilters({ sort: nextSort });
-              }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900"
-            >
-              <option value="az">Name (A–Z)</option>
-              <option value="relevance">Relevance</option>
-            </select>
-          </div>
-        </div>
-      </form>
-
-      {sheetOpen ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Creator filters"
-          className="fixed inset-0 z-50 flex items-end bg-slate-900/40 md:hidden"
-        >
-          <div className="w-full rounded-t-3xl bg-white p-5 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h2 className="text-base font-semibold text-slate-900">Filter creators</h2>
-              <button
-                type="button"
-                onClick={() => setSheetOpen(false)}
-                aria-label="Close filters"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="mt-4 space-y-3">
-              <div>
-                <label htmlFor="mobile-platform" className="mb-1 block text-xs font-medium text-slate-600">
-                  Platform
-                </label>
-                <select
-                  id="mobile-platform"
-                  value={platformValue}
-                  onChange={(e) => setPlatformValue(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"
-                >
-                  <option value="">All platforms</option>
-                  {(facets?.platforms ?? ["instagram", "youtube", "facebook"]).map((p) => (
-                    <option key={p} value={p}>
-                      {formatPlatformLabel(p)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="mobile-category" className="mb-1 block text-xs font-medium text-slate-600">
-                  Content categories
-                </label>
-                <select
-                  id="mobile-category"
-                  value={categoryValue}
-                  onChange={(e) => setCategoryValue(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"
-                >
-                  <option value="">All categories</option>
-                  {(facets?.categories ?? []).map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="mobile-language" className="mb-1 block text-xs font-medium text-slate-600">
-                  Content languages
-                </label>
-                <select
-                  id="mobile-language"
-                  value={languageValue}
-                  onChange={(e) => setLanguageValue(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"
-                >
-                  <option value="">All languages</option>
-                  {(facets?.languages ?? []).map((l) => (
-                    <option key={l.id} value={l.id}>
-                      {l.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="mobile-location" className="mb-1 block text-xs font-medium text-slate-600">
-                  Creator location
-                </label>
-                <select
-                  id="mobile-location"
-                  value={locationValue}
-                  onChange={(e) => setLocationValue(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"
-                >
-                  <option value="">All locations</option>
-                  {locationOptions.map((loc) => (
-                    <option key={loc.value} value={loc.value}>
-                      {loc.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="mt-5 flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={clearAll}
-                className={buttonVariants({ variant: "outline", size: "lg", className: "flex-1" })}
-              >
-                Clear
-              </button>
-              <button
-                type="button"
-                onClick={() => applyFilters()}
-                className={buttonVariants({ variant: "default", size: "lg", className: "flex-1" })}
-              >
-                Apply filters
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
-    </section>
+    <DirectoryFilterLayout
+      appliedCount={appliedCount}
+      resultsLabel={resultsLabel}
+      onReset={handleReset}
+      onApply={handleApply}
+      onDiscardDraft={syncFromUrl}
+      renderFields={renderFields}
+    >
+      {children}
+    </DirectoryFilterLayout>
   );
 }

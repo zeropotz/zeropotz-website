@@ -12,6 +12,7 @@ import {
 import type { DirectoryListSort } from "@/lib/types";
 import { BrandCard } from "@/components/directory/brand-card";
 import { BrandFilters } from "@/components/directory/brand-filters";
+import { DirectoryHero } from "@/components/directory/directory-hero";
 import { DirectoryPaginationBar } from "@/components/directory/pagination";
 import { OutageBanner } from "@/components/directory/outage-banner";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -108,50 +109,73 @@ export default async function BrandsDirectoryPage({
         })
       : null;
 
+  const hasAppliedQueryOrFilters = hasBrandFiltersOrSearch(params);
+  const count = listRes.status === "ok" ? listRes.data.data.length : 0;
+  const resultsLabel =
+    listRes.status === "ok" ? (
+      count > 0 ? (
+        <span>
+          <strong className="font-bold text-slate-900">
+            {count} brand{count === 1 ? "" : "s"}
+          </strong>
+          {params.page > 1 || (listRes.data.pagination.hasNext ?? false) ? (
+            <>
+              {" "}
+              <span className="text-xs text-slate-500">on page {params.page}</span>
+            </>
+          ) : null}
+        </span>
+      ) : (
+        <span className="font-semibold text-slate-700">0 brands</span>
+      )
+    ) : (
+      <span className="font-semibold text-slate-700">Brands</span>
+    );
+
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
+    <div className="mx-auto max-w-[1280px] px-[var(--zp-gutter-x)] py-6 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <div className="mb-4">
-        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-          Explore brands
-        </h1>
-        <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-          Browse approved brand profiles by name and industry.
-        </p>
-      </div>
+      <DirectoryHero
+        mode="brands"
+        q={params.q}
+        appliedFacets={{
+          industry: params.industry,
+          sort: params.sort,
+        }}
+      />
 
-      <BrandFilters q={params.q} industry={params.industry} sort={params.sort} facets={facets} />
-
-      <div className="mt-6">
+      <BrandFilters
+        q={params.q}
+        industry={params.industry}
+        sort={params.sort}
+        facets={facets}
+        resultsLabel={resultsLabel}
+      >
         {listRes.status === "unavailable" ? (
           <OutageBanner />
-        ) : listRes.status !== "ok" ? (
+        ) : listRes.status !== "ok" || listRes.data.data.length === 0 ? (
           <EmptyState
             icon={Building2}
-            title="No brands found"
-            description="Try a different name or clear a filter."
-            actionLabel="Clear filters"
-            actionHref="/brands"
-          />
-        ) : listRes.data.data.length === 0 ? (
-          <EmptyState
-            icon={Building2}
-            title="No brands found"
-            description="Try a different name or clear a filter."
-            actionLabel="Clear filters"
-            actionHref="/brands"
+            title={
+              hasAppliedQueryOrFilters
+                ? "No brands match your search or filters"
+                : "No brands published yet"
+            }
+            description={
+              hasAppliedQueryOrFilters
+                ? "Try a different brand name or clear your active filters."
+                : "Approved brand profiles will appear here once published."
+            }
+            actionLabel={hasAppliedQueryOrFilters ? "Clear filters" : undefined}
+            actionHref={hasAppliedQueryOrFilters ? "/brands" : undefined}
           />
         ) : (
           <>
-            <p className="mb-4 text-xs font-medium text-slate-500" aria-live="polite">
-              Showing {listRes.data.data.length} brand
-              {listRes.data.data.length === 1 ? "" : "s"} on page {params.page}
-            </p>
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {listRes.data.data.map((brand) => (
                 <BrandCard key={brand.publicId} brand={brand} />
               ))}
@@ -164,7 +188,7 @@ export default async function BrandsDirectoryPage({
             />
           </>
         )}
-      </div>
+      </BrandFilters>
     </div>
   );
 }

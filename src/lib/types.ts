@@ -28,6 +28,14 @@ export interface PublicDirectoryVerificationBadge {
   fill: string | null;
 }
 
+export interface PublicDirectorySocialLink {
+  platform: string;
+  username?: string | null;
+  profileUrl: string;
+  followersCount?: number | null;
+  engagementRate?: number | null;
+}
+
 export interface PublicCreatorLocation {
   city: string | null;
   region: string | null;
@@ -44,6 +52,11 @@ export interface PublicCreatorListItem {
   languages: PublicDirectoryTaxonomyItem[];
   creatorLocation: PublicCreatorLocation | null;
   platforms: string[];
+  primaryHandle?: string | null;
+  creatorType?: string | null;
+  followersCount?: number | null;
+  engagementRate?: number | null;
+  socialLinks?: PublicDirectorySocialLink[];
   verificationBadge?: PublicDirectoryVerificationBadge | null;
   publicUpdatedAt: string;
 }
@@ -62,6 +75,9 @@ export interface PublicBrandListItem {
   summary: string | null;
   industry: PublicDirectoryTaxonomyItem | null;
   operatingRegion: string | null;
+  website?: string | null;
+  primaryHandle?: string | null;
+  socialLinks?: PublicDirectorySocialLink[];
   image: PublicDirectoryImage | null;
   verificationBadge?: PublicDirectoryVerificationBadge | null;
   publicUpdatedAt: string;
