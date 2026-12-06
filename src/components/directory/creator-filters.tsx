@@ -370,14 +370,14 @@ export function CreatorFilters({
               <button
                 type="button"
                 onClick={clearAll}
-                className="min-h-[44px] flex-1 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700"
+                className={buttonVariants({ variant: "outline", size: "lg", className: "flex-1" })}
               >
                 Clear
               </button>
               <button
                 type="button"
                 onClick={() => applyFilters()}
-                className="min-h-[44px] flex-1 rounded-xl bg-indigo-600 px-4 text-sm font-medium text-white"
+                className={buttonVariants({ variant: "default", size: "lg", className: "flex-1" })}
               >
                 Apply filters
               </button>

@@ -70,7 +70,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
         isHome ? "fixed top-0 inset-x-0" : "sticky top-0"
       )}
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-[var(--zp-gutter-x)]">
         <div className="relative flex h-14 items-center justify-between gap-3 px-4 sm:px-5">
           {/* Separate rounded glass background layer behind controls */}
           <div
@@ -246,7 +246,7 @@ export function SiteHeader({ signInUrl }: { signInUrl: string }) {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               onClick={() => setMenuOpen((prev) => !prev)}
               className={cn(
-                "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-200 lg:hidden",
+                "inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full border transition-colors duration-200 lg:hidden",
                 isTransparentHero
                   ? "border-white/20 bg-white/10 text-white hover:bg-white/15"
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"

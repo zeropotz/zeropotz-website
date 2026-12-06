@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 
 export function EmptyState({
   icon: Icon,
@@ -27,7 +28,7 @@ export function EmptyState({
         <div className="mt-5">
           <Link
             href={actionHref}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className={buttonVariants({ variant: "default", size: "default" })}
           >
             {actionLabel}
           </Link>
@@ -38,7 +39,7 @@ export function EmptyState({
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className={buttonVariants({ variant: "default", size: "default" })}
           >
             {actionLabel}
           </button>

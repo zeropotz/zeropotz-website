@@ -198,7 +198,7 @@ export default async function HomePage() {
       </section>
 
       {/* BELOW THE HERO */}
-      <div className="mx-auto max-w-[1280px] space-y-[var(--zp-section-gap)] px-4 pt-10 pb-14 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
+      <div className="mx-auto max-w-[1280px] space-y-[var(--zp-section-gap)] px-[var(--zp-gutter-x)] pt-10 pb-14 sm:pt-12 sm:pb-20">
         {/* 1. Trust & Agency Metrics Strip */}
         <section
           aria-label="Agency highlights"

@@ -18,6 +18,9 @@ export function ProcessShowcase({ steps }: { steps: ProcessStepItem[] }) {
   const [userPaused, setUserPaused] = React.useState(false);
   const [hoverOrFocusPaused, setHoverOrFocusPaused] = React.useState(false);
   const [reducedMotion, setReducedMotion] = React.useState(false);
+  const [inView, setInView] = React.useState(true);
+  const [tabVisible, setTabVisible] = React.useState(true);
+  const containerRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
@@ -28,7 +31,29 @@ export function ProcessShowcase({ steps }: { steps: ProcessStepItem[] }) {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const isAutoPlaying = !userPaused && !hoverOrFocusPaused && !reducedMotion && steps.length > 1;
+  React.useEffect(() => {
+    if (typeof document === "undefined") return;
+    const onVis = () => setTabVisible(document.visibilityState === "visible");
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  React.useEffect(() => {
+    if (typeof IntersectionObserver === "undefined" || !containerRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setInView(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const isAutoPlaying =
+    !userPaused && !hoverOrFocusPaused && !reducedMotion && inView && tabVisible && steps.length > 1;
 
   React.useEffect(() => {
     if (!isAutoPlaying) return;
@@ -42,6 +67,7 @@ export function ProcessShowcase({ steps }: { steps: ProcessStepItem[] }) {
 
   return (
     <div
+      ref={containerRef}
       className="mt-8 grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8"
       onMouseEnter={() => setHoverOrFocusPaused(true)}
       onMouseLeave={() => setHoverOrFocusPaused(false)}
