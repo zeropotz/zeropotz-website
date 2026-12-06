@@ -6,11 +6,14 @@ import {
   Calendar,
   CheckCircle2,
   Compass,
+  Layers,
+  ListChecks,
   MapPin,
   Megaphone,
   Rocket,
   Sparkles,
   User,
+  UserCheck,
   Users,
 } from "lucide-react";
 import { listBrands, listCreators } from "@/lib/directory-api";
@@ -66,20 +69,24 @@ export function generateMetadata(): Metadata {
 
 const TRUST_METRICS = [
   {
-    value: "Curated",
-    description: "Approved creator & brand profiles in our public directory.",
+    icon: UserCheck,
+    title: "Curated directory",
+    description: "Agency-approved creator and brand profiles.",
   },
   {
-    value: "3-in-1",
-    description: "Campaign strategy, creative direction, and influencer execution.",
+    icon: Layers,
+    title: "3-in-1",
+    description: "Strategy, creative direction, and influencer marketing.",
   },
   {
-    value: "100%",
-    description: "Managed workflows built for brand results, not guesswork.",
+    icon: ListChecks,
+    title: "Fully managed",
+    description: "From campaign planning to reporting.",
   },
   {
-    value: "Single team",
-    description: "One point of contact from brief and quotes to payouts.",
+    icon: Users,
+    title: "One team",
+    description: "One point of contact from brief to payouts.",
   },
 ];
 
@@ -195,19 +202,27 @@ export default async function HomePage() {
         {/* 1. Trust & Agency Metrics Strip */}
         <section
           aria-label="Agency highlights"
-          className="rounded-[28px] border border-slate-200/80 bg-white p-5 shadow-2xs sm:rounded-[36px] sm:p-7"
+          className="rounded-[28px] border border-slate-200/70 bg-white px-6 py-7 shadow-2xs sm:rounded-[32px] sm:px-10 sm:py-9"
         >
-          <div className="grid grid-cols-2 items-stretch gap-5 sm:gap-6 lg:grid-cols-4 lg:gap-8">
-            {TRUST_METRICS.map((metric) => (
-              <div key={metric.value} className="border-l-2 border-slate-200/80 pl-4 sm:pl-5">
-                <p className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl lg:text-3xl">
-                  {metric.value}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  {metric.description}
-                </p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+            {TRUST_METRICS.map((metric) => {
+              const Icon = metric.icon;
+              return (
+                <div key={metric.title}>
+                  <Icon
+                    className="h-6 w-6 text-indigo-600"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <p className="mt-4 text-lg font-bold tracking-tight text-slate-950 sm:text-xl">
+                    {metric.title}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    {metric.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </section>
         {/* 2. Our Services (Trust strip omitted while approved client/partner logos are pending) */}
