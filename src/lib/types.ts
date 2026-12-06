@@ -111,6 +111,7 @@ export interface PublicCreatorListItem {
 
 export interface PublicCreatorDetail extends PublicCreatorListItem {
   about: string | null;
+  originalBio?: string | null;
   metrics: PublicDirectoryMetric[];
   platformStats?: PublicDirectoryPlatformStat[];
   followerHistory?: PublicDirectoryFollowerPoint[];

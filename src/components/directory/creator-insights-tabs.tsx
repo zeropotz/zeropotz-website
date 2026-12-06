@@ -210,6 +210,7 @@ function FollowerGrowthChart({
 
 export function CreatorInsightsTabs({
   about,
+  originalBio,
   platformStats = [],
   followerHistory = [],
   startingRates,
@@ -217,6 +218,7 @@ export function CreatorInsightsTabs({
   campaignSummary,
 }: {
   about?: string | null;
+  originalBio?: string | null;
   platformStats?: PublicDirectoryPlatformStat[];
   followerHistory?: PublicDirectoryFollowerPoint[];
   startingRates?: PublicDirectoryStartingRates | null;
@@ -382,12 +384,26 @@ export function CreatorInsightsTabs({
             </div>
           </section>
 
-          {about && (
-            <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-              <h2 className="text-base font-bold text-slate-900">About</h2>
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
-                {about}
-              </p>
+          {(about || originalBio) && (
+            <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs space-y-4">
+              {about && (
+                <div>
+                  <h2 className="text-base font-bold text-slate-900">About</h2>
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                    {about}
+                  </p>
+                </div>
+              )}
+              {originalBio && (
+                <div className={about ? "border-t border-slate-100 pt-3.5" : ""}>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Original Social Bio
+                  </h3>
+                  <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-600">
+                    {originalBio}
+                  </p>
+                </div>
+              )}
             </section>
           )}
 
